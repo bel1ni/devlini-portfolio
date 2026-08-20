@@ -12,6 +12,9 @@ import { backfillSummaries } from "@/lib/agro/ai/backfill-summaries"
 // ingestão (evita o timeout de 10s do Hobby).
 export const maxDuration = 60
 
+// Endpoint de cron: só em runtime, nunca no build (faz IA/ingestão pesada).
+export const dynamic = "force-dynamic"
+
 const MAX_NEWS = 8
 
 export async function GET(request: Request) {

@@ -6,7 +6,12 @@ import { backfillSummaries } from "@/lib/agro/ai/backfill-summaries"
 // função morre no timeout padrão de 10s do plano Hobby e nada é salvo (foi o
 // que deixou o feed parado). 60s é o teto do Hobby.
 export const maxDuration = 60
-export const revalidate = 300
+
+// Endpoint de cron: NUNCA rodar no build. Com `revalidate` o Next gerava esta
+// rota estaticamente e executava a ingestão + IA durante o build da Vercel —
+// os 429/timeout do OpenRouter derrubavam o build inteiro. force-dynamic faz
+// rodar só em runtime (na cron/no acesso), como deve ser.
+export const dynamic = "force-dynamic"
 
 export async function GET(request: Request) {
     const cronSecret = process.env.CRON_SECRET
