@@ -29,3 +29,23 @@ export function timeAgo(isoDate: string | null | undefined, locale: Locale) {
 
     return formatter.format(days, "day")
 }
+
+// Horário exato no fuso de Brasília (ex.: "09:46"). Usado nos widgets de
+// "Últimas" para dar a sensação de portal vivo que os concorrentes exploram.
+// Itens de dias anteriores mostram o dia (ex.: "19/08") em vez da hora.
+export function exactTime(isoDate: string | null | undefined) {
+    if (!isoDate) return ""
+
+    const date = new Date(isoDate)
+    if (Number.isNaN(date.getTime())) return ""
+
+    const sameDay =
+        new Date().toDateString() === date.toDateString()
+
+    return new Intl.DateTimeFormat("pt-BR", {
+        timeZone: "America/Sao_Paulo",
+        ...(sameDay
+            ? { hour: "2-digit", minute: "2-digit" }
+            : { day: "2-digit", month: "2-digit" }),
+    }).format(date)
+}

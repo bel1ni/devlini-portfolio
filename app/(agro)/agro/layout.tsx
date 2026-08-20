@@ -6,7 +6,13 @@ import { Analytics } from "@vercel/analytics/next";
 import { profile } from "@/content/site";
 import { getBaseUrl } from "@/lib/agro/site-url";
 import CookieConsent from "@/components/agro/cookie-consent";
+import CotacoesTicker from "@/components/agro/cotacoes-ticker";
+import SearchBox from "@/components/agro/search-box";
+import ThemeToggle from "@/components/agro/theme-toggle";
 import "../../globals.css";
+
+// Aplica o tema salvo antes da pintura, evitando flash de tema errado.
+const themeInit = `(function(){try{var t=localStorage.getItem('belagro:theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 const inter = Inter({
   subsets: ["latin"],
@@ -72,47 +78,64 @@ export default function AgroLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={inter.variable}>
-      <body className="min-h-screen bg-zinc-50 font-sans text-zinc-900 antialiased">
-        <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-5 sm:px-6">
-          <Link
-            href="/agro"
-            className="flex items-center gap-2 text-base font-extrabold tracking-tight text-zinc-900"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/devlini-badge.png"
-              alt=""
-              width={24}
-              height={24}
-              className="size-6"
-            />
-            <span>
-              BEL<span className="text-emerald-600">AGRO</span>
-            </span>
-          </Link>
-          <nav className="flex items-center gap-3 sm:gap-4">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-zinc-600 transition hover:text-zinc-900"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+    <html lang="pt-BR" className={inter.variable} suppressHydrationWarning>
+      <body className="min-h-screen bg-zinc-50 font-sans text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+
+        <CotacoesTicker />
+
+        <header className="border-b border-zinc-200 bg-zinc-50/80 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/80">
+          <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+            <Link
+              href="/agro"
+              className="flex shrink-0 items-center gap-2 text-base font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/devlini-badge.png"
+                alt=""
+                width={24}
+                height={24}
+                className="size-6"
+              />
+              <span>
+                BEL<span className="text-emerald-600">AGRO</span>
+              </span>
+            </Link>
+
+            <div className="hidden min-w-0 flex-1 justify-center md:flex">
+              <div className="w-full max-w-xs">
+                <SearchBox />
+              </div>
+            </div>
+
+            <nav className="flex shrink-0 items-center gap-2.5 sm:gap-4">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`text-xs font-medium text-zinc-600 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 sm:text-sm ${
+                    // "Início" é redundante no mobile (o logo já leva pra home)
+                    link.href === "/" ? "hidden sm:inline" : ""
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <ThemeToggle />
+            </nav>
+          </div>
         </header>
 
-        <main className="mx-auto w-full max-w-5xl px-4 pb-16 sm:px-6">
+        <main className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
           {children}
         </main>
 
-        <footer className="border-t border-zinc-200 bg-white">
-          <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-zinc-500 sm:flex-row sm:px-6">
+        <footer className="border-t border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+          <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-zinc-500 dark:text-zinc-500 sm:flex-row sm:px-6">
             <p>
               © {new Date().getFullYear()} {profile.name} —{" "}
-              <Link href="/" className="font-medium text-zinc-600 hover:text-emerald-600">
+              <Link href="/" className="font-medium text-zinc-600 hover:text-emerald-600 dark:text-zinc-400">
                 devlini.com
               </Link>
             </p>

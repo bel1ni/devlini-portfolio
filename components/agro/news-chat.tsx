@@ -103,16 +103,16 @@ export default function NewsChat({ newsId }: Props) {
   }
 
   return (
-    <section className="mt-10 rounded-xl border border-zinc-200 bg-white p-6 sm:p-8">
+    <section className="mt-10 rounded-xl border border-zinc-200 bg-white p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900">
       <div className="flex items-center gap-2">
-        <Sparkles size={16} className="text-emerald-600" />
+        <Sparkles size={16} className="text-emerald-600 dark:text-emerald-400" />
 
-        <span className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
+        <span className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
           Pergunte à IA
         </span>
       </div>
 
-      <p className="mt-3 text-sm text-zinc-600">
+      <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
         Tire dúvidas sobre esta notícia. O assistente responde com base no
         conteúdo da matéria.
       </p>
@@ -125,7 +125,7 @@ export default function NewsChat({ newsId }: Props) {
               type="button"
               disabled={loading}
               onClick={() => sendMessage(suggestion)}
-              className="rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 transition hover:border-emerald-600/40 hover:text-emerald-700 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 transition hover:border-emerald-600/40 hover:text-emerald-700 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:text-emerald-400"
             >
               {suggestion}
             </button>
@@ -144,7 +144,7 @@ export default function NewsChat({ newsId }: Props) {
               className={`max-w-[85%] whitespace-pre-line rounded-xl px-4 py-2.5 text-sm leading-6 ${
                 message.role === "user"
                   ? "self-end bg-emerald-600 text-white"
-                  : "self-start border border-zinc-200 bg-zinc-50 text-zinc-700"
+                  : "self-start border border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-zinc-200"
               }`}
             >
               {renderRich(message.content)}
@@ -152,14 +152,14 @@ export default function NewsChat({ newsId }: Props) {
           ))}
 
           {loading && (
-            <div className="self-start rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 text-sm text-zinc-500">
+            <div className="self-start rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 text-sm text-zinc-500 dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-zinc-400">
               <span className="animate-pulse">Pensando...</span>
             </div>
           )}
         </div>
       )}
 
-      {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-4 text-sm text-red-600 dark:text-red-400">{error}</p>}
 
       <form
         onSubmit={(event) => {
@@ -175,7 +175,7 @@ export default function NewsChat({ newsId }: Props) {
           onChange={(event) => setInput(event.target.value)}
           placeholder="Escreva sua dúvida sobre a notícia..."
           aria-label="Sua pergunta sobre a notícia"
-          className="w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-500 focus:border-emerald-600 focus:outline-none"
+          className="w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-500 focus:border-emerald-600 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500"
         />
 
         <button

@@ -1,9 +1,11 @@
 import { after } from "next/server";
 import AgroHero from "@/components/agro/agro-hero";
 import NewsFeed from "@/components/agro/news-feed";
-import Trending from "@/components/agro/trending";
 import CreatorCard from "@/components/agro/creator-card";
 import NewsletterForm from "@/components/agro/newsletter-form";
+import WeatherPanel from "@/components/agro/weather-panel";
+import CotacoesPanel from "@/components/agro/cotacoes-panel";
+import SidebarNews from "@/components/agro/sidebar-news";
 import AdSlot from "@/components/agro/ad-slot";
 import { getBaseUrl } from "@/lib/agro/site-url";
 import { ensureFreshNews } from "@/lib/agro/ingest";
@@ -55,26 +57,29 @@ export default function AgroHome() {
 
       <AgroHero />
 
-      <NewsFeed />
+      <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="min-w-0">
+          <NewsFeed />
 
-      {/* Área sobre a criadora e os projetos, entre as notícias e o restante */}
-      <CreatorCard />
+          {/* Área sobre a criadora e os projetos, entre as notícias e o resto */}
+          <CreatorCard />
 
-      <AdSlot
-        slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME}
-        className="mt-10"
-      />
-
-      <Trending />
-
-      <section id="newsletter" className="mt-12 scroll-mt-24">
-        <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
-          Receba por e-mail
-        </h2>
-        <div className="mt-3 max-w-md">
-          <NewsletterForm />
+          <AdSlot
+            slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME}
+            className="mt-10"
+          />
         </div>
-      </section>
+
+        <aside className="flex flex-col gap-6">
+          <WeatherPanel />
+          <CotacoesPanel />
+          <SidebarNews />
+
+          <div id="newsletter" className="scroll-mt-24">
+            <NewsletterForm />
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }

@@ -27,13 +27,13 @@ export default function CookieConsent() {
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 px-4 pb-4 sm:px-6">
-      <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-5 shadow-lg sm:flex-row">
-        <p className="text-sm leading-6 text-zinc-600">
+      <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-5 shadow-lg sm:flex-row dark:border-zinc-800 dark:bg-zinc-900">
+        <p className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
           Usamos cookies para melhorar sua experiência e exibir anúncios. Ao
           continuar navegando, você concorda com nossa{" "}
           <Link
             href="/agro/privacidade"
-            className="font-medium text-emerald-700 underline underline-offset-2 hover:text-emerald-600"
+            className="font-medium text-emerald-700 underline underline-offset-2 hover:text-emerald-600 dark:text-emerald-400"
           >
             Política de Privacidade
           </Link>

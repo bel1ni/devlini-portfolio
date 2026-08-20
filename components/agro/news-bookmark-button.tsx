@@ -78,8 +78,8 @@ export default function NewsBookmarkButton({
       onClick={toggleBookmark}
       className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition active:scale-[0.97] ${
         saved
-          ? "border-emerald-600/40 bg-emerald-50 text-emerald-700"
-          : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 disabled:cursor-not-allowed disabled:opacity-60"
+          ? "border-emerald-600/40 bg-emerald-50 text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-400"
+          : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 disabled:cursor-not-allowed disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-600"
       }`}
     >
       <Bookmark

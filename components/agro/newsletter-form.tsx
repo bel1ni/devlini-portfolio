@@ -44,12 +44,12 @@ export default function NewsletterForm() {
   }
 
   return (
-    <div className="rounded-xl border border-zinc-200 bg-white p-5">
-      <h4 className="text-sm font-semibold text-zinc-900">
+    <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+      <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
         Briefing diário por e-mail
       </h4>
 
-      <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">
+      <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
         As notícias mais importantes do agro, resumidas por IA, direto na sua
         caixa de entrada.
       </p>
@@ -62,7 +62,7 @@ export default function NewsletterForm() {
           onChange={(event) => setEmail(event.target.value)}
           placeholder="seu@email.com"
           aria-label="Seu e-mail"
-          className="w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-500 focus:border-emerald-600 focus:outline-none"
+          className="w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-500 focus:border-emerald-600 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500"
         />
 
         <button
@@ -77,7 +77,9 @@ export default function NewsletterForm() {
       {message && (
         <p
           className={`mt-3 text-xs ${
-            status === "success" ? "text-emerald-700" : "text-red-600"
+            status === "success"
+              ? "text-emerald-700 dark:text-emerald-400"
+              : "text-red-600 dark:text-red-400"
           }`}
         >
           {message}

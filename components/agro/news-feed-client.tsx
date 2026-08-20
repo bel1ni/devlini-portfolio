@@ -145,7 +145,11 @@ export default function NewsFeedClient({ news, inmetAlerts }: Props) {
   }, [news, selectedCategory, selectedUf, search, readNews, savedNews, mounted]);
 
   if (!mounted) {
-    return <p className="mt-10 text-sm text-zinc-600">Carregando notícias...</p>;
+    return (
+      <p className="mt-10 text-sm text-zinc-600 dark:text-zinc-400">
+        Carregando notícias...
+      </p>
+    );
   }
 
   const visibleNews = filteredNews.slice(0, currentPage * ITEMS_PER_PAGE);
@@ -159,12 +163,14 @@ export default function NewsFeedClient({ news, inmetAlerts }: Props) {
   return (
     <div className="mt-10">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
+        <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
           Últimas notícias
         </h2>
 
         {search && (
-          <p className="text-xs text-emerald-700">Buscando por: {search}</p>
+          <p className="text-xs text-emerald-700 dark:text-emerald-400">
+            Buscando por: {search}
+          </p>
         )}
       </div>
 
@@ -176,7 +182,7 @@ export default function NewsFeedClient({ news, inmetAlerts }: Props) {
             className={`rounded-full border px-3 py-1.5 text-xs font-medium transition active:scale-[0.97] ${
               selectedCategory === category
                 ? "border-emerald-600 bg-emerald-600 text-white"
-                : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300"
+                : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-600"
             }`}
           >
             {category}
@@ -186,7 +192,9 @@ export default function NewsFeedClient({ news, inmetAlerts }: Props) {
 
       {availableUfs.length > 0 && (
         <div className="mt-2 flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium text-zinc-500">Estado:</span>
+          <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+            Estado:
+          </span>
 
           {["Todos", ...availableUfs].map((uf) => (
             <button
@@ -194,8 +202,8 @@ export default function NewsFeedClient({ news, inmetAlerts }: Props) {
               onClick={() => handleSelectUf(uf)}
               className={`rounded-full border px-3 py-1 text-xs font-medium transition active:scale-[0.97] ${
                 selectedUf === uf
-                  ? "border-emerald-600 bg-emerald-50 text-emerald-700"
-                  : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300"
+                  ? "border-emerald-600 bg-emerald-50 text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-400"
+                  : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-600"
               }`}
             >
               {uf}
@@ -213,18 +221,18 @@ export default function NewsFeedClient({ news, inmetAlerts }: Props) {
       )}
 
       {!mainNews ? (
-        <div className="mt-6 rounded-xl border border-zinc-200 bg-white p-10 text-center">
-          <p className="text-sm font-semibold text-zinc-900">
+        <div className="mt-6 rounded-xl border border-zinc-200 bg-white p-10 text-center dark:border-zinc-800 dark:bg-zinc-900">
+          <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
             Nenhuma notícia encontrada nessa categoria.
           </p>
 
-          <p className="mt-1 text-xs text-zinc-600">
+          <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
             Tente selecionar outra categoria.
           </p>
         </div>
       ) : (
         <>
-          <div className="mt-6 grid gap-3 lg:grid-cols-3">
+          <div className="mt-6 grid gap-3 md:grid-cols-3">
             <NewsCard
               id={mainNews.id}
               key={mainNews.id}
@@ -259,7 +267,7 @@ export default function NewsFeedClient({ news, inmetAlerts }: Props) {
             ))}
           </div>
 
-          <div className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {remainingNews.map((item) => (
               <NewsCard
                 id={item.id}
@@ -289,7 +297,7 @@ export default function NewsFeedClient({ news, inmetAlerts }: Props) {
                     [pageKey]: currentPage + 1,
                   }))
                 }
-                className="rounded-lg border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-700 transition hover:border-zinc-300 hover:shadow-sm active:scale-[0.97]"
+                className="rounded-lg border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-700 transition hover:border-zinc-300 hover:shadow-sm active:scale-[0.97] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-600"
               >
                 Carregar mais notícias
               </button>

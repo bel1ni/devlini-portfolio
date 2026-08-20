@@ -74,17 +74,17 @@ export default async function NewsPage({ params }: Props) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-zinc-900">
+          <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
             Notícia não encontrada
           </h1>
 
-          <p className="mt-3 text-sm text-zinc-600">
+          <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
             Essa notícia pode ter sido removida.
           </p>
 
           <Link
             href="/agro"
-            className="mt-6 inline-flex rounded-lg border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-700 transition hover:border-zinc-300 hover:shadow-sm"
+            className="mt-6 inline-flex rounded-lg border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-700 transition hover:border-zinc-300 hover:shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-600"
           >
             Voltar ao feed
           </Link>
@@ -123,6 +123,15 @@ export default async function NewsPage({ params }: Props) {
   // Sem conteúdo real, não fingimos um "resumo" — mandamos pra matéria.
   const thin = summary.trim().length < 120;
 
+  // Só chamamos de "Resumo por IA" quando o texto veio mesmo da IA. O fallback
+  // mecânico (smartSummary) vira só "Resumo" — não é honesto rotular de IA.
+  const isAiSummary = !thin && Boolean(news.aiSummary);
+  const summaryLabel = thin
+    ? "Manchete"
+    : isAiSummary
+      ? "Resumo por IA"
+      : "Resumo";
+
   const reading = readingTime(summary);
 
   const baseUrl = getBaseUrl();
@@ -159,16 +168,16 @@ export default async function NewsPage({ params }: Props) {
       <MarkNewsAsRead newsId={news.id} />
 
       <div className="flex flex-wrap items-center gap-3">
-        <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
+        <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-400 dark:ring-emerald-500/20">
           {news.category}
         </span>
 
-        <span className="text-xs text-zinc-500">
+        <span className="text-xs text-zinc-500 dark:text-zinc-500">
           {timeAgo(news.publishedAt, "pt")}
         </span>
       </div>
 
-      <h1 className="mt-4 text-2xl font-bold leading-tight tracking-tight text-zinc-900 sm:text-3xl">
+      <h1 className="mt-4 text-2xl font-bold leading-tight tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
         {news.title}
       </h1>
 
@@ -183,27 +192,30 @@ export default async function NewsPage({ params }: Props) {
         />
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-zinc-600">
+      <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-zinc-600 dark:text-zinc-400">
         <span>
-          Fonte: <span className="font-medium text-zinc-800">{news.source}</span>
+          Fonte:{" "}
+          <span className="font-medium text-zinc-800 dark:text-zinc-200">
+            {news.source}
+          </span>
         </span>
 
-        <span>
-          Impacto:{" "}
-          <span className="font-medium text-emerald-700">{news.impact}%</span>
-        </span>
-
-        <span className="text-emerald-700">{reading}</span>
+        <span className="text-emerald-700 dark:text-emerald-400">{reading}</span>
       </div>
 
-      <div className="mt-8 rounded-xl border border-zinc-200 bg-white p-6 sm:p-8">
-        <span className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
-          {thin ? "Manchete" : "Resumo inteligente"}
+      <div className="mt-8 rounded-xl border border-zinc-200 bg-white p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900">
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+          {isAiSummary && (
+            <span className="text-emerald-600 dark:text-emerald-400" aria-hidden="true">
+              ✦
+            </span>
+          )}
+          {summaryLabel}
         </span>
 
         {thin ? (
           <>
-            <p className="mt-3 text-base leading-7 text-zinc-700">
+            <p className="mt-3 text-base leading-7 text-zinc-700 dark:text-zinc-300">
               Esta é uma manchete de {news.source}. O conteúdo completo está na
               matéria original.
             </p>
@@ -217,7 +229,7 @@ export default async function NewsPage({ params }: Props) {
             </a>
           </>
         ) : (
-          <p className="mt-3 text-base leading-7 text-zinc-700">{summary}</p>
+          <p className="mt-3 text-base leading-7 text-zinc-700 dark:text-zinc-300">{summary}</p>
         )}
       </div>
 
@@ -235,7 +247,7 @@ export default async function NewsPage({ params }: Props) {
 
         <Link
           href="/agro"
-          className="rounded-lg border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-700 transition hover:border-zinc-300 hover:shadow-sm active:scale-[0.97]"
+          className="rounded-lg border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-700 transition hover:border-zinc-300 hover:shadow-sm active:scale-[0.97] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-600"
         >
           Voltar ao feed
         </Link>
@@ -248,7 +260,7 @@ export default async function NewsPage({ params }: Props) {
 
       {relatedNews.length > 0 && (
         <div className="mt-14">
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
             Notícias relacionadas
           </h2>
 
@@ -257,21 +269,21 @@ export default async function NewsPage({ params }: Props) {
               <Link
                 key={item.id}
                 href={`/agro/news/${item.id}`}
-                className="rounded-xl border border-zinc-200 bg-white p-4 transition hover:border-zinc-300 hover:shadow-sm active:scale-[0.98]"
+                className="rounded-xl border border-zinc-200 bg-white p-4 transition hover:border-zinc-300 hover:shadow-sm active:scale-[0.98] dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
               >
-                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
+                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-400 dark:ring-emerald-500/20">
                   {item.category}
                 </span>
 
-                <h3 className="mt-3 text-sm font-semibold leading-snug text-zinc-900">
+                <h3 className="mt-3 text-sm font-semibold leading-snug text-zinc-900 dark:text-zinc-100">
                   {item.title}
                 </h3>
 
-                <p className="mt-2 line-clamp-3 text-xs leading-5 text-zinc-600">
+                <p className="mt-2 line-clamp-3 text-xs leading-5 text-zinc-600 dark:text-zinc-400">
                   {item.description}
                 </p>
 
-                <div className="mt-4 flex items-center justify-between text-xs text-zinc-500">
+                <div className="mt-4 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-500">
                   <span>{item.source}</span>
                   <span>{timeAgo(item.publishedAt, "pt")}</span>
                 </div>

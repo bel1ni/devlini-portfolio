@@ -4,8 +4,17 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Modo escuro por atributo (só a seção /agro seta data-theme; o hub nunca usa
+   dark:). Assim o toggle controla o tema de forma previsível, sem depender do
+   prefers-color-scheme do sistema. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 html {
   color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 /* Micro-interações — decisões guiadas pela skill emil-design-eng:
