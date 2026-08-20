@@ -6,6 +6,7 @@ import { generateBriefing } from "@/lib/agro/ai/generate-briefing"
 import { renderBriefingEmail } from "@/lib/agro/email/briefing-template"
 import { sendEmails } from "@/lib/agro/email/send-email"
 import { ensureFreshNews } from "@/lib/agro/ingest"
+import { backfillSummaries } from "@/lib/agro/ai/backfill-summaries"
 
 // Pode coletar notícias antes de montar o briefing; mesmo motivo da rota de
 // ingestão (evita o timeout de 10s do Hobby).
@@ -28,6 +29,8 @@ export async function GET(request: Request) {
     }
 
     try {
+        const startedAt = Date.now()
+
         // Garante que o dia foi coletado antes de enviar — se a cron das 6h
         // falhou, coleta agora para o briefing nunca sair vazio ou defasado.
         await ensureFreshNews()
@@ -96,11 +99,26 @@ export async function GET(request: Request) {
 
         const sent = await sendEmails(emails)
 
+        // Segunda passada diária de backfill: gera resumos por IA das notícias
+        // novas ainda sem resumo, com o tempo que sobra dos 60s. Nunca deixa
+        // falhar o envio do briefing.
+        let summaries = { generated: 0, attempted: 0 }
+        try {
+            const remaining = 55_000 - (Date.now() - startedAt)
+            summaries = await backfillSummaries({
+                limit: 10,
+                timeBudgetMs: remaining,
+            })
+        } catch (backfillError) {
+            console.error("Backfill de resumos (briefing) falhou:", backfillError)
+        }
+
         return NextResponse.json({
             ok: sent > 0,
             newsCount: news.length,
             recipients: recipientsByEmail.size,
             sent,
+            summaries,
         })
     } catch (error) {
         console.error("Erro ao gerar briefing diário:", error)

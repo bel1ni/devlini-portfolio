@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { runIngestion } from "@/lib/agro/ingest"
+import { backfillSummaries } from "@/lib/agro/ai/backfill-summaries"
 
 // A coleta busca ~39 feeds RSS e pode levar dezenas de segundos; sem isto a
 // função morre no timeout padrão de 10s do plano Hobby e nada é salvo (foi o
@@ -22,10 +23,25 @@ export async function GET(request: Request) {
     }
 
     try {
+        const startedAt = Date.now()
         const count = await runIngestion()
         console.log("Notícias processadas: ", count)
 
-        return NextResponse.json({ ok: true, count })
+        // Com o feed já salvo, aproveita o tempo que sobra dos 60s para
+        // pré-gerar resumos das notícias novas — assim a IA aparece já na 1ª
+        // visita. Nunca deixa o backfill quebrar a resposta da ingestão.
+        let summaries = { generated: 0, attempted: 0 }
+        try {
+            const remaining = 55_000 - (Date.now() - startedAt)
+            summaries = await backfillSummaries({
+                limit: 12,
+                timeBudgetMs: remaining,
+            })
+        } catch (backfillError) {
+            console.error("Backfill de resumos falhou:", backfillError)
+        }
+
+        return NextResponse.json({ ok: true, count, summaries })
     } catch (error) {
         console.error("Erro na API de notícias:", error)
 
