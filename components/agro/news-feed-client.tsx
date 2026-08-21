@@ -161,7 +161,7 @@ export default function NewsFeedClient({ news, inmetAlerts }: Props) {
   const hasMoreNews = visibleNews.length < filteredNews.length;
 
   return (
-    <div className="mt-10">
+    <div>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
           Últimas notícias
