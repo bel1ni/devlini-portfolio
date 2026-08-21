@@ -105,11 +105,11 @@ export async function GET(request: Request) {
         // Segunda passada diária de backfill: gera resumos por IA das notícias
         // novas ainda sem resumo, com o tempo que sobra dos 60s. Nunca deixa
         // falhar o envio do briefing.
-        let summaries = { generated: 0, attempted: 0 }
+        let summaries = { generated: 0, attempted: 0, skipped: 0 }
         try {
             const remaining = 55_000 - (Date.now() - startedAt)
             summaries = await backfillSummaries({
-                limit: 10,
+                limit: 60,
                 timeBudgetMs: remaining,
             })
         } catch (backfillError) {

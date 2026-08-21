@@ -35,11 +35,11 @@ export async function GET(request: Request) {
         // Com o feed já salvo, aproveita o tempo que sobra dos 60s para
         // pré-gerar resumos das notícias novas — assim a IA aparece já na 1ª
         // visita. Nunca deixa o backfill quebrar a resposta da ingestão.
-        let summaries = { generated: 0, attempted: 0 }
+        let summaries = { generated: 0, attempted: 0, skipped: 0 }
         try {
             const remaining = 55_000 - (Date.now() - startedAt)
             summaries = await backfillSummaries({
-                limit: 12,
+                limit: 60,
                 timeBudgetMs: remaining,
             })
         } catch (backfillError) {
