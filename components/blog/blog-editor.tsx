@@ -65,6 +65,7 @@ export default function BlogEditor() {
       body: p.body,
       published: p.published,
       published_at: p.published_at,
+      tags: p.tags ?? [],
     });
     flash(error ? `Erro: ${error}` : "Post salvo!");
   }
@@ -195,6 +196,24 @@ export default function BlogEditor() {
             <label className="block">
               <span className={label}>Resumo (aparece na lista)</span>
               <textarea rows={2} value={p.excerpt ?? ""} onChange={(e) => setField(p.id, "excerpt", e.target.value)} className={input} />
+            </label>
+            <label className="block">
+              <span className={label}>Tags (separadas por vírgula)</span>
+              <input
+                value={(p.tags ?? []).join(", ")}
+                onChange={(e) =>
+                  setField(
+                    p.id,
+                    "tags",
+                    e.target.value
+                      .split(",")
+                      .map((t) => t.trim().toLowerCase().replace(/\s+/g, "-"))
+                      .filter(Boolean)
+                  )
+                }
+                placeholder="ex.: llms, seguranca, carreira"
+                className={input}
+              />
             </label>
 
             <div>

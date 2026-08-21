@@ -7,4 +7,5 @@ export type Post = {
   body: string | null;
   published: boolean;
   published_at: string;
+  tags: string[] | null;
 };

@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { profile, SITE_URL } from "@/content/site";
 import { getPost, getPosts, getPostSlugs } from "@/lib/blog/get-posts";
+import { readingTime } from "@/lib/blog/reading-time";
 import { EditFab } from "@/components/edit-fab";
 import { ShareButtons } from "@/components/blog/share-buttons";
 import { Comments } from "@/components/blog/comments";
@@ -89,7 +90,23 @@ export default async function PostPage({
       <h1 className="mt-4 text-2xl font-bold leading-tight tracking-tight text-zinc-900 sm:text-[2rem]">
         {post.title}
       </h1>
-      <p className="mt-2 text-xs text-zinc-500">{fmt(post.published_at)}</p>
+      <p className="mt-2 text-xs text-zinc-500">
+        {fmt(post.published_at)} · {readingTime(post.body)} min de leitura
+      </p>
+
+      {(post.tags ?? []).length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
+          {(post.tags ?? []).map((t) => (
+            <Link
+              key={t}
+              href="/blog"
+              className="text-xs font-medium text-emerald-700/70 transition hover:text-emerald-700"
+            >
+              #{t}
+            </Link>
+          ))}
+        </div>
+      )}
 
       {post.cover_url && (
         // eslint-disable-next-line @next/next/no-img-element

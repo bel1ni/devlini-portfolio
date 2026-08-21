@@ -19,6 +19,7 @@ export type PostDraft = {
   body: string | null;
   published: boolean;
   published_at: string;
+  tags: string[];
 };
 
 export async function addPost() {

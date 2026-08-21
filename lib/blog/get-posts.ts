@@ -13,6 +13,7 @@ const SEED: Post[] = [
     body: "Comecei o curso studio.dev, focado em criação de jogos no Roblox Studio.\n\nA proposta é aprender do zero: lógica de jogo, física, scripts em Lua e a experiência do jogador. Estou animada porque é uma forma diferente de programar — pensar em interação, diversão e ritmo, não só em telas e dados.\n\nVou registrando aqui o que for aprendendo. 🎮",
     published: true,
     published_at: new Date().toISOString(),
+    tags: ["roblox", "game-dev", "lua"],
   },
 ];
 
