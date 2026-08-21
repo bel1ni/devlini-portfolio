@@ -74,12 +74,12 @@ export default async function BlogPage({
         <h1 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
           Blog
         </h1>
-        <a
-          href="/feed.xml"
+        <Link
+          href="/blog/rss"
           className="mt-1 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-600 transition hover:border-emerald-300 hover:text-emerald-700"
         >
           <Rss size={12} /> RSS
-        </a>
+        </Link>
       </div>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-600">
         Meu diário de aprendizados em tecnologia — construindo em público.
