@@ -1,4 +1,24 @@
+/* Fontes fixas, e não a variável do site: no PDF, a variável vira um desenho por
+   letra e o arquivo demora a abrir. */
+@font-face {
+  font-family: "Archivo CV";
+  src: url("./fontes/archivo-normal.woff2") format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Archivo CV";
+  src: url("./fontes/archivo-forte.woff2") format("woff2");
+  font-weight: 600 900;
+}
+@font-face {
+  font-family: "Archivo CV";
+  src: url("./fontes/archivo-titulo.woff2") format("woff2");
+  font-weight: 600 900;
+  font-stretch: 105% 125%;
+}
+
 .cv {
+  font-family: "Archivo CV", Arial, sans-serif;
   max-width: 50rem;
   margin: 0 auto;
   padding: 2.5rem 0 1rem;
