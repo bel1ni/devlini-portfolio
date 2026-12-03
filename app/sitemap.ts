@@ -18,6 +18,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPaths = [
     "/",
     "/en",
+    "/curriculo",
+    "/en/curriculo",
     "/sobre",
     ...projectPaths,
     ...blogPaths,

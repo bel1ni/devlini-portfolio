@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { profile, socialLinks, withUtm, SITE_URL } from "@/content/site";
+import { curriculo } from "@/content/curriculo";
 import { getAboutData, entriesBySection } from "@/lib/sobre/get-about";
 import { Icon } from "@/components/icons";
 import { TrackLink } from "@/components/track-link";
@@ -132,7 +133,7 @@ export default async function SobrePage({
               {t.contact}
             </a>
             <a
-              href="/curriculo-mariane-belini.pdf"
+              href={curriculo[locale].pdf}
               target="_blank"
               rel="noopener"
               className="rounded-lg border border-emerald-600/30 bg-white px-5 py-2.5 text-sm font-semibold text-emerald-800 transition hover:border-emerald-600/50 active:scale-[0.97]"

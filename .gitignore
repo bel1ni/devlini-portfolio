@@ -32,3 +32,6 @@ skills-lock.json
 # env: nunca commitar valores reais; o .env.example (template) é versionado
 .env*
 !.env.example
+
+# Supabase CLI
+supabase/.temp/

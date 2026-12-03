@@ -5,13 +5,13 @@ import type { Project } from "./types";
 // funcionar antes da migração ser rodada (e para verificação local).
 const SEED: Project[] = [
   {
-    id: "seed-controledegado",
-    slug: "controledegado",
-    name: "controledegado.app",
+    id: "seed-belgado",
+    slug: "controle-de-gado",
+    name: "Belgado",
     summary:
       "SaaS de gestão de rebanho para produtores rurais — animais, pesagens e manejo no celular, construído do zero e publicado na Google Play.",
     cover_url: null,
-    tech: ["React Native", "TypeScript", "Supabase", "PostgreSQL", "PWA"],
+    tech: ["React", "TypeScript", "PostgreSQL", "Capacitor", "PWA"],
     status: "live",
     live_url: "https://controledegado.app",
     repo_url: null,
@@ -31,7 +31,7 @@ const SEED: Project[] = [
     summary:
       "Portal de notícias do agronegócio que agrega dezenas de fontes e usa IA para resumir e priorizar o que importa para o produtor.",
     cover_url: null,
-    tech: ["Next.js", "Supabase", "OpenRouter", "TypeScript"],
+    tech: ["Next.js", "PostgreSQL", "OpenRouter", "TypeScript"],
     status: "live",
     live_url: "https://devlini.com/agro",
     repo_url: null,

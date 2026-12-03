@@ -9,21 +9,21 @@ export const sobre = {
     "Desenvolvedora full-stack que tira ideias do zero e coloca no ar — do banco de dados à loja de apps.",
 
   intro:
-    "Eu construo produtos de verdade, sozinha e de ponta a ponta. Criei o controledegado.app — um app de gestão de rebanho que foi do primeiro esquema de banco até a Google Play — e o BELAGRO, um portal de notícias do agronegócio com curadoria e resumos por inteligência artificial. Aprendo entregando: cada projeto meu está no ar, sendo usado.",
+    "Eu construo produtos de verdade, sozinha e de ponta a ponta. Criei o Belgado — um app de gestão de rebanho que foi do primeiro esquema de banco até a Google Play — e o BELAGRO, um portal de notícias do agronegócio com curadoria e resumos por inteligência artificial. Aprendo entregando: cada projeto meu está no ar, sendo usado.",
 
   // Faixa de disponibilidade — CTA principal da página.
   availability: {
     open: true,
     headline: "Aberta a novas oportunidades",
     // AJUSTE: confirme as vagas que você quer atrair.
-    roles: ["Desenvolvedora Full-Stack", "Front-end", "Mobile / React Native"],
+    roles: ["Desenvolvedora Full-Stack", "Front-end", "IA aplicada e automação"],
     // AJUSTE: modalidade e disponibilidade.
     note: "Remoto ou híbrido · disponível para começar",
   },
 
   // Sua história — 2 a 3 parágrafos. AJUSTE ao seu tom; adicionei o que já sei.
   story: [
-    "Comecei programando pela vontade de resolver problemas reais do campo, e não parei mais. O controledegado.app nasceu dessa raiz: transformar o caderno de anotações do pecuarista em um app simples de gestão de rebanho. Eu cuidei de tudo — modelagem de dados, back-end, interface, o app mobile e a publicação na loja.",
+    "Comecei programando pela vontade de resolver problemas reais do campo, e não parei mais. O Belgado nasceu dessa raiz: transformar o caderno de anotações do pecuarista em um app simples de gestão de rebanho. Eu cuidei de tudo — modelagem de dados, back-end, interface, o app mobile e a publicação na loja.",
     "Gosto de dominar a stack inteira porque isso me deixa autônoma: consigo pegar uma ideia vaga e levá-la até um produto funcionando, decidindo arquitetura, design e trade-offs no caminho. Tenho paixão especial por aplicar inteligência artificial de um jeito útil — no BELAGRO, uso IA para resumir e curar notícias do agro para o produtor não perder tempo.",
     "Construo em público e estou sempre aprendendo algo novo — este site é parte disso.",
   ],
@@ -37,12 +37,12 @@ export const sobre = {
     },
     {
       group: "Mobile",
-      items: ["React Native", "PWA"],
+      items: ["Capacitor", "PWA"],
       note: "Do protótipo à publicação na Google Play.",
     },
     {
       group: "Back-end & dados",
-      items: ["Node.js", "Python", "PostgreSQL", "Supabase"],
+      items: ["Node.js", "Python", "PostgreSQL"],
       note: "APIs, modelagem de dados e autenticação de ponta a ponta.",
     },
     {
@@ -56,7 +56,7 @@ export const sobre = {
   // virão depois; por ora cada card leva ao projeto ao vivo.
   highlights: [
     {
-      name: "controledegado.app",
+      name: "Belgado",
       blurb:
         "SaaS de gestão de rebanho para produtores rurais, construído do zero e publicado na Google Play. Animais, pesagens e manejo no celular.",
       tag: "Fundadora & dev única",

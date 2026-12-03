@@ -1,0 +1,174 @@
+.cv {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 2.5rem 0 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+.cv h1 {
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-weight: 720;
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: -0.022em;
+}
+.cv .cargo {
+  margin-top: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+  color: var(--petroleo);
+}
+.cv .contato {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 0.75rem;
+}
+.cv .contato > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.cv a {
+  text-decoration: underline;
+  text-decoration-color: var(--ceu);
+  text-underline-offset: 4px;
+}
+.cv a:hover {
+  text-decoration-color: currentColor;
+}
+.cv a.baixar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  margin-top: 1rem;
+  padding: 0 1.4rem;
+  border-radius: 25px;
+  background: var(--tinta);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+.cv a.baixar:hover {
+  background: var(--petroleo);
+}
+.cv .resumo {
+  margin-top: 2rem;
+  font-size: 1.2rem;
+}
+.cv section {
+  margin-top: 2.5rem;
+}
+.cv h2 {
+  padding-bottom: 0.4rem;
+  border-bottom: 3px solid var(--gelo);
+  margin-bottom: 0.9rem;
+  font-size: 1.5rem;
+  font-weight: 720;
+  font-stretch: 108%;
+}
+.cv h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.cv .quando {
+  color: var(--petroleo);
+}
+/* Sem position nos itens: elemento posicionado vai para o fim do texto do PDF,
+   e os sistemas de vagas leem o currículo fora de ordem. */
+.cv li {
+  margin-top: 0.8rem;
+  padding-left: 1.75rem;
+}
+.cv li::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 7px;
+  margin: 0 12px 0.12em -28px;
+  border-radius: 4px;
+  background: var(--aco);
+}
+.cv i {
+  font-style: normal;
+  color: var(--petroleo);
+}
+.cv section > p + p {
+  margin-top: 0.3rem;
+}
+
+/* O PDF é esta mesma página impressa em A4. */
+@page {
+  size: A4;
+  margin: 11mm 14mm;
+}
+@media print {
+  .hub {
+    background: #fff;
+  }
+  .hub > header,
+  .hub > footer,
+  .cv a.baixar {
+    display: none;
+  }
+  .hub > main {
+    max-width: none;
+    padding: 0;
+  }
+  .cv {
+    max-width: none;
+    padding: 0;
+    font-size: 10pt;
+    line-height: 1.4;
+    word-spacing: 0.06em;
+  }
+  .cv h1 {
+    font-size: 23pt;
+  }
+  .cv .cargo {
+    margin-top: 1.5mm;
+    font-size: 11.5pt;
+  }
+  .cv .contato {
+    gap: 0 4mm;
+    margin-top: 1.5mm;
+    font-size: 9.5pt;
+  }
+  .cv .contato > * {
+    min-height: 0;
+  }
+  .cv a {
+    text-decoration: none;
+  }
+  .cv .resumo {
+    margin-top: 3mm;
+    font-size: 10.4pt;
+  }
+  .cv section {
+    margin-top: 4mm;
+  }
+  .cv h2 {
+    padding-bottom: 0.8mm;
+    border-bottom: 1pt solid var(--ceu);
+    margin-bottom: 1.8mm;
+    font-size: 12pt;
+    break-after: avoid;
+  }
+  .cv h3 {
+    font-size: 10.5pt;
+  }
+  .cv li {
+    margin-top: 1.2mm;
+    padding-left: 4.5mm;
+    break-inside: avoid;
+  }
+  .cv li::before {
+    width: 2.6mm;
+    height: 1.1mm;
+    margin: 0 1.9mm 0.14em -4.5mm;
+    print-color-adjust: exact;
+  }
+  .cv section > p + p {
+    margin-top: 0.4mm;
+  }
+}

@@ -1,23 +1,7 @@
 {
   "meta": {
     "title": "DEVLINI | Mariane Belini",
-    "description": "Portfolio of Mariane Ramalho Belini (DEVLINI): full-stack developer and founder of controledegado.app. Projects, links and contact."
-  },
-  "header": {
-    "advertise": "Advertise"
-  },
-  "hero": {
-    "contact": "Contact"
-  },
-  "sections": {
-    "building": "What I'm building",
-    "links": "Links",
-    "creations": "My creations"
-  },
-  "status": {
-    "live": "live",
-    "building": "building",
-    "paused": "paused"
+    "description": "Portfolio of Mariane Ramalho Belini (DEVLINI), full stack developer. AI that answers customers on WhatsApp, business systems and résumé."
   },
   "ads": {
     "sponsored": "Sponsored",
@@ -26,8 +10,7 @@
     "emptyCta": "Book a slot"
   },
   "footer": {
-    "advertise": "Advertise here",
-    "builtWith": "Built with Next.js — open source soon"
+    "advertise": "Advertise here"
   },
   "thanks": {
     "paidTitle": "Payment confirmed! 🎉",

@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
-import { profile, SITE_URL } from "@/content/site";
+import { profile } from "@/content/site";
+import { D } from "@/lib/logo";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -14,9 +15,6 @@ export default async function OgImage({
   const headline =
     locale === "en" ? profile.headline.en : profile.headline.pt;
 
-  // URL absoluta: em serverless o public/ não entra no bundle da função
-  const badgeSrc = `${SITE_URL}/devlini-badge.png`;
-
   return new ImageResponse(
     (
       <div
@@ -27,8 +25,8 @@ export default async function OgImage({
           alignItems: "center",
           justifyContent: "space-between",
           padding: "80px",
-          backgroundColor: "#09090b",
-          color: "#fafafa",
+          backgroundColor: "#012340",
+          color: "#ffffff",
         }}
       >
         <div
@@ -41,15 +39,16 @@ export default async function OgImage({
           <div style={{ fontSize: 68, fontWeight: 700, letterSpacing: -2 }}>
             {profile.name}
           </div>
-          <div style={{ marginTop: 20, fontSize: 30, color: "#34d399" }}>
+          <div style={{ marginTop: 20, fontSize: 30, color: "#7bbadb" }}>
             {headline}
           </div>
-          <div style={{ marginTop: 40, fontSize: 24, color: "#71717a" }}>
+          <div style={{ marginTop: 40, fontSize: 24, color: "#bde3f2" }}>
             devlini.com
           </div>
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={badgeSrc} width={280} height={280} alt="" />
+        <svg viewBox="24 44 168 168" width={280} height={280}>
+          <path fill="#7bbadb" d={D} />
+        </svg>
       </div>
     ),
     size,

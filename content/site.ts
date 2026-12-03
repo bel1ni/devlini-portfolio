@@ -12,8 +12,8 @@ export const profile = {
     en: "Full-stack developer",
   } satisfies Localized,
   bio: {
-    pt: "Eu construo ideias e torno realidade. Criei o controledegado.app (gestão de rebanho, do banco de dados à Google Play) e o BELAGRO (portal de notícias do agro com IA). Aprendo entregando: cada projeto meu está no ar, sendo usado.",
-    en: "I turn ideas into reality. I built controledegado.app (livestock management, from the database to Google Play) and BELAGRO (an agribusiness news portal powered by AI). I learn by shipping — every project of mine is live and in use.",
+    pt: "Eu construo ideias e torno realidade. Criei o Belgado (gestão de rebanho, do banco de dados à Google Play) e o BELAGRO (portal de notícias do agro com IA). Aprendo entregando: cada projeto meu está no ar, sendo usado.",
+    en: "I turn ideas into reality. I built Belgado (livestock management, from the database to Google Play) and BELAGRO (an agribusiness news portal powered by AI). I learn by shipping — every project of mine is live and in use.",
   } satisfies Localized,
   location: { pt: "Brasil", en: "Brazil" } satisfies Localized,
   // E-mail público do site (marca); o pessoal fica para uso interno/admin
@@ -21,16 +21,6 @@ export const profile = {
   personalEmail: "mariane.r.belini@gmail.com",
   avatar: "/avatar.jpg",
 };
-
-export const techStack = [
-  "TypeScript",
-  "React",
-  "React Native",
-  "Node.js",
-  "Python",
-  "Supabase",
-  "PostgreSQL",
-];
 
 export type SocialLink = {
   id: string;
@@ -73,124 +63,6 @@ export const socialLinks: SocialLink[] = [
   },
 ];
 
-export type MainLink = {
-  id: string;
-  label: Localized;
-  description?: Localized;
-  url: string;
-};
-
-// Cards de link principais (o "linktree"). TODO(Mariane): URLs reais.
-export const mainLinks: MainLink[] = [
-  {
-    id: "controledegado",
-    label: {
-      pt: "controledegado.app — gestão de rebanho",
-      en: "controledegado.app — livestock management",
-    },
-    url: "https://controledegado.app",
-  },
-  {
-    id: "devlini-agro",
-    label: {
-      pt: "BELAGRO — notícias do agronegócio",
-      en: "BELAGRO — agribusiness news",
-    },
-    url: "/agro",
-  },
-  {
-    id: "curriculo",
-    label: { pt: "Currículo (PDF)", en: "Résumé (PDF)" },
-    url: "/curriculo-mariane-belini.pdf",
-  },
-  {
-    id: "github-link",
-    label: { pt: "Meus projetos no GitHub", en: "My projects on GitHub" },
-    url: "https://github.com/bel1ni",
-  },
-];
-
-export type Project = {
-  id: string;
-  name: string;
-  description: Localized;
-  tech: string[];
-  status: "live" | "building" | "paused";
-  url?: string;
-};
-
-export const projects: Project[] = [
-  {
-    id: "controledegado",
-    name: "controledegado.app",
-    description: {
-      pt: "SaaS de gestão de rebanho para produtores rurais: controle de animais, pesagens e manejo em um app simples, por assinatura.",
-      en: "Livestock management SaaS for farmers: animal records, weighing and handling in one simple subscription app.",
-    },
-    tech: ["React", "TypeScript", "Supabase", "PWA"],
-    status: "live",
-    url: "https://controledegado.app",
-  },
-  {
-    id: "devlini-agro",
-    name: "BELAGRO",
-    description: {
-      pt: "Portal de notícias do agronegócio brasileiro: pecuária, agricultura, mercado e clima agregados de fontes como Canal Rural e Embrapa, com resumos por IA e briefing diário por e-mail.",
-      en: "Brazilian agribusiness news portal: livestock, farming, market and weather aggregated from sources like Canal Rural and Embrapa, with AI summaries and a daily email briefing.",
-    },
-    tech: ["Next.js", "Supabase", "OpenRouter"],
-    status: "live",
-    url: "/agro",
-  },
-  {
-    id: "techjournal",
-    name: "Tech Journal",
-    description: {
-      pt: "Aplicação web para registro e organização de artigos e aprendizados em tecnologia.",
-      en: "Web app for logging and organizing tech articles and learnings.",
-    },
-    tech: ["React", "TypeScript", "Vite"],
-    status: "live",
-    url: "https://techjournal.vercel.app",
-  },
-  {
-    id: "linkhub",
-    name: "Link Hub",
-    description: {
-      pt: "Este site: portfolio bilíngue, hub de links com tracking e espaço de mídia self-serve — construído em público.",
-      en: "This site: a bilingual portfolio, link hub with click tracking and self-serve ad space — built in public.",
-    },
-    tech: ["Next.js", "Tailwind CSS", "next-intl"],
-    status: "building",
-  },
-];
-
-export type Product = {
-  id: string;
-  name: string;
-  tagline: Localized;
-  priceNote: Localized;
-  cta: Localized;
-  url: string;
-};
-
-export const products: Product[] = [
-  {
-    id: "controledegado",
-    name: "controledegado.app",
-    tagline: {
-      pt: "Pare de controlar o rebanho no caderno. Animais, pesagens e manejo organizados no celular.",
-      en: "Stop tracking your herd on paper. Animals, weighing and handling organized on your phone.",
-    },
-    priceNote: {
-      pt: "Assinatura mensal — planos no site",
-      en: "Monthly subscription — plans on the site",
-    },
-    cta: { pt: "Conhecer os planos", en: "See the plans" },
-    url: "https://controledegado.app", // order bump: futuro, no checkout do próprio app (ver PRD §4.4)
-  },
-];
-
 export type Ad = {
   id: string;
   title: string;
@@ -198,22 +70,6 @@ export type Ad = {
   url: string;
   imageUrl?: string;
 };
-
-// 3 slots. null = slot vago (mostra o card "Anuncie aqui").
-// Slot 1 preenchido como demonstração com o próprio app.
-export const ads: (Ad | null)[] = [
-  {
-    id: "demo-controledegado",
-    title: "controledegado.app",
-    description: {
-      pt: "Gestão de rebanho simples, no celular. Teste grátis.",
-      en: "Simple livestock management on your phone. Free trial.",
-    },
-    url: "https://controledegado.app",
-  },
-  null,
-  null,
-];
 
 export type AdPlan = {
   id: string;

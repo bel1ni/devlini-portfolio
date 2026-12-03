@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Inter } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Analytics } from "@vercel/analytics/next";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { HubNav } from "@/components/hub-nav";
+import { Marca } from "@/components/marca";
 import { profile, SITE_URL } from "@/content/site";
 import "../../globals.css";
+import "./hub.css";
 
-const inter = Inter({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-inter",
+  axes: ["wdth"],
+  variable: "--font-archivo",
 });
 
 // Loader do AdSense também no hub (devlini.com): a verificação do AdSense
@@ -67,54 +70,43 @@ export default async function LocaleLayout({
   }
   setRequestLocale(locale);
 
-  const t = await getTranslations({ locale, namespace: "header" });
   const tf = await getTranslations({ locale, namespace: "footer" });
 
+  const en = locale === "en";
+
   return (
-    <html lang={locale === "pt" ? "pt-BR" : "en"} className={inter.variable}>
-      <body className="min-h-screen bg-zinc-50 font-sans text-zinc-900 antialiased">
+    <html lang={locale === "pt" ? "pt-BR" : "en"} className={archivo.variable}>
+      <body className="hub">
         <NextIntlClientProvider>
-          <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-5 sm:px-6">
-            <Link
-              href="/"
-              className="flex items-center gap-2 text-sm font-bold tracking-widest text-zinc-900"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/devlini-badge.png"
-                alt=""
-                width={24}
-                height={24}
-                className="size-6"
+          <header>
+            <div className="faixa">
+              <Link href="/" className="marca" aria-label="DEVLINI">
+                <Marca />
+              </Link>
+              <HubNav
+                items={[
+                  { href: "/projetos", label: en ? "Projects" : "Projetos" },
+                  { href: "/curriculo", label: en ? "Résumé" : "Currículo" },
+                  { href: "/sobre", label: en ? "About" : "Sobre" },
+                  { href: "/blog", label: "Blog" },
+                  { href: "/agro", label: "Agro", external: true },
+                ]}
               />
-              DEVLINI
-            </Link>
-            <HubNav
-              items={[
-                { href: "/sobre", label: locale === "pt" ? "Sobre" : "About" },
-                { href: "/projetos", label: locale === "pt" ? "Projetos" : "Projects" },
-                { href: "/blog", label: "Blog" },
-                { href: "/agro", label: "Agro", external: true, accent: true },
-                { href: "/anuncie", label: t("advertise") },
-              ]}
-            />
+            </div>
           </header>
 
-          <main className="mx-auto w-full max-w-5xl px-4 pb-16 sm:px-6">
-            {children}
-          </main>
+          <main>{children}</main>
 
-          <footer className="border-t border-zinc-200 bg-white">
-            <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-zinc-500 sm:flex-row sm:px-6">
+          <footer>
+            <div className="faixa">
               <p>
                 © {new Date().getFullYear()} {profile.name}
               </p>
-              <Link
-                href="/anuncie"
-                className="font-medium text-zinc-600 hover:text-emerald-600"
-              >
-                {tf("advertise")} →
-              </Link>
+              <nav>
+                <a href="https://www.linkedin.com/in/marianebelini/">LinkedIn</a>
+                <a href="https://github.com/bel1ni">GitHub</a>
+                <Link href="/anuncie">{tf("advertise")}</Link>
+              </nav>
             </div>
           </footer>
         </NextIntlClientProvider>
