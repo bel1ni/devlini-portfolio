@@ -1,9 +1,12 @@
 import type { Locale } from "@/i18n/routing";
 
 // Textos da página inicial. Só entra aqui o que a Mariane fez, sem nome de cliente.
+// O que for salvo no painel (/painel/inicio) vale no lugar destes textos.
 
 const PLAY =
   "https://play.google.com/store/apps/details?id=br.com.controlegado.app";
+
+type Linha = { nome: string; texto: string };
 
 export type Caso = { texto: string; notas: string[]; resposta: string };
 
@@ -13,10 +16,10 @@ export type Sistema = {
   texto: string;
   fiz: string[];
   tec: string;
-  link?: { texto: string; url: string };
+  link: { texto: string; url: string };
 };
 
-type Textos = {
+export type Inicio = {
   titulo: string;
   sou: string;
   verExperiencia: string;
@@ -26,19 +29,19 @@ type Textos = {
   cenas: {
     conversa: string[];
     enviado: string;
-    ficha: { titulo: string; linhas: [string, string][]; aviso: string };
+    ficha: { titulo: string; linhas: Linha[]; aviso: string };
     caixa: { titulo: string; contado: string; esperado: string; diferenca: string; nota: string };
     rodizio: { novo: string; vendedor: string };
     falha: string;
     brincos: string;
   };
-  melhorei: { titulo: string; itens: [string, string][] };
-  produtos: { titulo: string; itens: { nome: string; texto: string; url: string }[] };
-  experiencia: { titulo: string; texto: string; ano: [string, string][]; estudos: [string, string] };
+  melhorei: { titulo: string; itens: Linha[] };
+  produtos: { titulo: string; itens: (Linha & { url: string })[] };
+  experiencia: { titulo: string; texto: string; ano: { quando: string; texto: string }[]; estudos: Linha };
   contato: { titulo: string; copiar: string; copiado: string };
 };
 
-export const inicio: Record<Locale, Textos> = {
+export const inicio: Record<Locale, Inicio> = {
   pt: {
     titulo: "Faço IA que atende cliente de verdade",
     sou: "Sou Mariane Belini, desenvolvedora full stack. A IA que construí atende no WhatsApp de uma imobiliária e de uma empresa de energia solar.",
@@ -99,6 +102,7 @@ export const inicio: Record<Locale, Textos> = {
             "Exportação e exclusão de dados pela LGPD",
           ],
           tec: "Next.js, PostgreSQL, Drizzle, pg-boss, Docker",
+          link: { texto: "", url: "" },
         },
         {
           id: "imobiliaria",
@@ -111,6 +115,7 @@ export const inicio: Record<Locale, Textos> = {
             "104 conversas de teste julgadas por outro modelo",
           ],
           tec: "JavaScript, Node.js, OpenAI API, Docker",
+          link: { texto: "", url: "" },
         },
         {
           id: "lanchonetes",
@@ -123,6 +128,7 @@ export const inicio: Record<Locale, Textos> = {
             "Aviso de entrega e nota do cliente pelo WhatsApp",
           ],
           tec: "JavaScript, Node.js, PostgreSQL, Docker",
+          link: { texto: "", url: "" },
         },
         {
           id: "veiculos",
@@ -135,6 +141,7 @@ export const inicio: Record<Locale, Textos> = {
             "Financeiro com custo e lucro de cada carro",
           ],
           tec: "Next.js, PostgreSQL, Drizzle, MinIO",
+          link: { texto: "", url: "" },
         },
         {
           id: "agencia",
@@ -147,6 +154,7 @@ export const inicio: Record<Locale, Textos> = {
             "Mapa de todos os sistemas da casa",
           ],
           tec: "Next.js, React, PostgreSQL",
+          link: { texto: "", url: "" },
         },
         {
           id: "belgado",
@@ -173,10 +181,10 @@ export const inicio: Record<Locale, Textos> = {
       ficha: {
         titulo: "Resumo para o corretor",
         linhas: [
-          ["Renda da família", "R$ 4.200"],
-          ["FGTS", "Tem saldo"],
-          ["Família", "3 pessoas"],
-          ["Procura", "Casa, 2 quartos"],
+          { nome: "Renda da família", texto: "R$ 4.200" },
+          { nome: "FGTS", texto: "Tem saldo" },
+          { nome: "Família", texto: "3 pessoas" },
+          { nome: "Procura", texto: "Casa, 2 quartos" },
         ],
         aviso: "Corretor avisado",
       },
@@ -194,10 +202,10 @@ export const inicio: Record<Locale, Textos> = {
     melhorei: {
       titulo: "Sistemas prontos que eu melhorei",
       itens: [
-        ["Clínica", "Documentos com papel timbrado, antes e depois dos pacientes e avisos no WhatsApp"],
-        ["Loja de moda", "Estoque por cor e tamanho e confirmação de pagamento que não se perde"],
-        ["Lojas de eletrônicos", "Mídias dos clientes em área privada e custo da IA medido"],
-        ["CRM para várias empresas", "Dados de cada empresa isolados dentro do banco"],
+        { nome: "Clínica", texto: "Documentos com papel timbrado, antes e depois dos pacientes e avisos no WhatsApp" },
+        { nome: "Loja de moda", texto: "Estoque por cor e tamanho e confirmação de pagamento que não se perde" },
+        { nome: "Lojas de eletrônicos", texto: "Mídias dos clientes em área privada e custo da IA medido" },
+        { nome: "CRM para várias empresas", texto: "Dados de cada empresa isolados dentro do banco" },
       ],
     },
     produtos: {
@@ -220,14 +228,14 @@ export const inicio: Record<Locale, Textos> = {
       titulo: "Tudo isso no último ano do ensino médio",
       texto: "Em 2026, foram 674 pull requests em 17 repositórios e auditoria de segurança toda semana.",
       ano: [
-        ["Abril", "Começo na Chateau Labs como desenvolvedora full stack"],
-        ["Agosto", "Meu app, o Belgado, é publicado no Google Play"],
-        ["Setembro", "A IA da imobiliária começa a atender no WhatsApp"],
-        ["Outubro", "A IA da lanchonete abre para todos os clientes"],
-        ["Novembro", "O CRM de energia solar sai do primeiro código para a IA no ar em 24 dias"],
-        ["Dezembro", "Conclusão do ensino médio"],
+        { quando: "Abril", texto: "Começo na Chateau Labs como desenvolvedora full stack" },
+        { quando: "Agosto", texto: "Meu app, o Belgado, é publicado no Google Play" },
+        { quando: "Setembro", texto: "A IA da imobiliária começa a atender no WhatsApp" },
+        { quando: "Outubro", texto: "A IA da lanchonete abre para todos os clientes" },
+        { quando: "Novembro", texto: "O CRM de energia solar sai do primeiro código para a IA no ar em 24 dias" },
+        { quando: "Dezembro", texto: "Conclusão do ensino médio" },
       ],
-      estudos: ["Estudos", "Algoritmos, Python, redes e cibersegurança"],
+      estudos: { nome: "Estudos", texto: "Algoritmos, Python, redes e cibersegurança" },
     },
     contato: { titulo: "Vamos conversar", copiar: "Copiar e-mail", copiado: "Copiado" },
   },
@@ -291,6 +299,7 @@ export const inicio: Record<Locale, Textos> = {
             "Data export and deletion under Brazil's privacy law",
           ],
           tec: "Next.js, PostgreSQL, Drizzle, pg-boss, Docker",
+          link: { texto: "", url: "" },
         },
         {
           id: "imobiliaria",
@@ -303,6 +312,7 @@ export const inicio: Record<Locale, Textos> = {
             "104 test conversations judged by another model",
           ],
           tec: "JavaScript, Node.js, OpenAI API, Docker",
+          link: { texto: "", url: "" },
         },
         {
           id: "lanchonetes",
@@ -315,6 +325,7 @@ export const inicio: Record<Locale, Textos> = {
             "Delivery notice and customer rating on WhatsApp",
           ],
           tec: "JavaScript, Node.js, PostgreSQL, Docker",
+          link: { texto: "", url: "" },
         },
         {
           id: "veiculos",
@@ -327,6 +338,7 @@ export const inicio: Record<Locale, Textos> = {
             "Finances with the cost and profit of each car",
           ],
           tec: "Next.js, PostgreSQL, Drizzle, MinIO",
+          link: { texto: "", url: "" },
         },
         {
           id: "agencia",
@@ -339,6 +351,7 @@ export const inicio: Record<Locale, Textos> = {
             "A map of every system we run",
           ],
           tec: "Next.js, React, PostgreSQL",
+          link: { texto: "", url: "" },
         },
         {
           id: "belgado",
@@ -365,10 +378,10 @@ export const inicio: Record<Locale, Textos> = {
       ficha: {
         titulo: "Summary for the realtor",
         linhas: [
-          ["Family income", "R$ 4,200"],
-          ["Savings fund", "Available"],
-          ["Family", "3 people"],
-          ["Looking for", "House, 2 bedrooms"],
+          { nome: "Family income", texto: "R$ 4,200" },
+          { nome: "Savings fund", texto: "Available" },
+          { nome: "Family", texto: "3 people" },
+          { nome: "Looking for", texto: "House, 2 bedrooms" },
         ],
         aviso: "Realtor notified",
       },
@@ -386,10 +399,10 @@ export const inicio: Record<Locale, Textos> = {
     melhorei: {
       titulo: "Live systems I improved",
       itens: [
-        ["Clinic", "Letterhead documents, patients' before and after photos and WhatsApp reminders"],
-        ["Fashion store", "Stock by color and size and payment confirmations that never get lost"],
-        ["Electronics stores", "Customers' media in a private area and AI cost measured"],
-        ["CRM for several companies", "Each company's data isolated inside the database"],
+        { nome: "Clinic", texto: "Letterhead documents, patients' before and after photos and WhatsApp reminders" },
+        { nome: "Fashion store", texto: "Stock by color and size and payment confirmations that never get lost" },
+        { nome: "Electronics stores", texto: "Customers' media in a private area and AI cost measured" },
+        { nome: "CRM for several companies", texto: "Each company's data isolated inside the database" },
       ],
     },
     produtos: {
@@ -412,14 +425,14 @@ export const inicio: Record<Locale, Textos> = {
       titulo: "All of this in my last year of high school",
       texto: "In 2026, that meant 674 pull requests in 17 repositories and a security audit every week.",
       ano: [
-        ["April", "I join Chateau Labs as a full stack developer"],
-        ["August", "My app, Belgado, is published on Google Play"],
-        ["September", "The real estate AI starts answering on WhatsApp"],
-        ["October", "The snack bar AI opens to every customer"],
-        ["November", "The solar CRM goes from first commit to live AI in 24 days"],
-        ["December", "High school graduation"],
+        { quando: "April", texto: "I join Chateau Labs as a full stack developer" },
+        { quando: "August", texto: "My app, Belgado, is published on Google Play" },
+        { quando: "September", texto: "The real estate AI starts answering on WhatsApp" },
+        { quando: "October", texto: "The snack bar AI opens to every customer" },
+        { quando: "November", texto: "The solar CRM goes from first commit to live AI in 24 days" },
+        { quando: "December", texto: "High school graduation" },
       ],
-      estudos: ["Studies", "Algorithms, Python, networking and cybersecurity"],
+      estudos: { nome: "Studies", texto: "Algorithms, Python, networking and cybersecurity" },
     },
     contato: { titulo: "Let's talk", copiar: "Copy email", copiado: "Copied" },
   },

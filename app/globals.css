@@ -4,39 +4,53 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Modo escuro por atributo (só a seção /agro seta data-theme; o hub nunca usa
-   dark:). Assim o toggle controla o tema de forma previsível, sem depender do
-   prefers-color-scheme do sistema. */
+/* Tema escuro: só o /agro usa, pelo atributo data-theme no <html>. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 html {
   color-scheme: light;
 }
-
 [data-theme="dark"] {
   color-scheme: dark;
 }
 
-/* Micro-interações — decisões guiadas pela skill emil-design-eng:
-   entrada só em conteúdo abaixo do hero (protege o LCP), stagger curto,
-   easing forte (built-ins são fracos), apenas transform/opacity (GPU). */
-:root {
-  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+/* Peças do BELAGRO (/agro). */
+@utility cartao {
+  @apply rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900;
 }
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+@utility cartao-link {
+  @apply cartao transition hover:border-emerald-700/50 hover:shadow-sm dark:hover:border-emerald-500/50;
+}
+@utility botao {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-emerald-700 px-5 text-sm font-semibold text-white transition hover:bg-emerald-800 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility botao-claro {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white px-5 text-sm font-semibold text-zinc-800 transition hover:border-zinc-400 active:scale-[0.97] disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-500;
+}
+@utility etiqueta {
+  @apply rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400;
+}
+@utility titulo-secao {
+  @apply text-base font-bold text-zinc-900 dark:text-zinc-100;
+}
+@utility campo {
+  @apply min-h-11 w-full min-w-0 rounded-lg border border-zinc-300 bg-white px-3.5 text-base text-zinc-900 placeholder:text-zinc-500 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100;
+}
+@utility texto-suave {
+  @apply text-zinc-600 dark:text-zinc-400;
+}
+@utility prosa {
+  @apply mx-auto max-w-2xl py-8 leading-7 text-zinc-700 dark:text-zinc-300;
+  & h1 {
+    @apply text-balance text-2xl font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-100;
   }
-}
-
-.rise-in {
-  animation: rise-in 350ms var(--ease-out-strong) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rise-in {
-    animation: none;
+  & h2 {
+    @apply mt-10 text-lg font-bold text-zinc-900 dark:text-zinc-100;
+  }
+  & p {
+    @apply mt-4;
+  }
+  & a {
+    @apply font-medium text-emerald-800 underline underline-offset-2 dark:text-emerald-400;
   }
 }

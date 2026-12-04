@@ -1,61 +1,33 @@
-import { removeSubscriberByToken } from "@/lib/agro/supabase/subscribers"
+import { removeSubscriber } from "@/lib/agro/subscribers";
 
-function htmlPage(title: string, message: string) {
-    return `<!DOCTYPE html>
+function pagina(status: number, titulo: string, texto: string) {
+  return new Response(
+    `<!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${title} | BELAGRO</title>
-</head>
-<body style="margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center;background-color:#fafafa;font-family:system-ui,sans-serif;">
-    <div style="max-width:420px;padding:40px 24px;text-align:center;">
-        <h1 style="margin:0;font-size:24px;color:#18181b;">${title}</h1>
-        <p style="margin:16px 0 0 0;font-size:15px;line-height:24px;color:#52525b;">${message}</p>
-        <a href="/agro" style="display:inline-block;margin-top:28px;background-color:#059669;color:#ffffff;font-size:14px;font-weight:bold;text-decoration:none;padding:12px 24px;border-radius:12px;">Voltar ao BELAGRO</a>
-    </div>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>${titulo} | BELAGRO</title>
+<body style="margin:0;display:grid;min-height:100vh;place-items:center;background:#fafafa;font-family:system-ui,sans-serif;color:#18181b">
+  <main style="max-width:420px;padding:24px;text-align:center">
+    <h1 style="font-size:24px">${titulo}</h1>
+    <p style="line-height:1.6;color:#52525b">${texto}</p>
+    <a href="/agro" style="display:inline-block;margin-top:12px;padding:12px 24px;border-radius:8px;background:#047857;color:#fff;font-weight:600;text-decoration:none">Voltar ao BELAGRO</a>
+  </main>
 </body>
-</html>`
+</html>`,
+    { status, headers: { "Content-Type": "text/html; charset=utf-8" } },
+  );
 }
 
 export async function GET(request: Request) {
-    const token = new URL(request.url).searchParams.get("token")
+  const token = new URL(request.url).searchParams.get("token");
 
-    if (!token) {
-        return new Response(
-            htmlPage(
-                "Link inválido",
-                "Este link de descadastro está incompleto. Use o link enviado no e-mail do briefing."
-            ),
-            {
-                status: 400,
-                headers: { "Content-Type": "text/html; charset=utf-8" },
-            }
-        )
-    }
-
-    const removed = await removeSubscriberByToken(token)
-
-    if (!removed) {
-        return new Response(
-            htmlPage(
-                "Inscrição não encontrada",
-                "Este e-mail já foi removido do briefing ou o link expirou."
-            ),
-            {
-                status: 404,
-                headers: { "Content-Type": "text/html; charset=utf-8" },
-            }
-        )
-    }
-
-    return new Response(
-        htmlPage(
-            "Inscrição cancelada",
-            "Você não vai mais receber o briefing diário do BELAGRO. Pode voltar quando quiser!"
-        ),
-        {
-            headers: { "Content-Type": "text/html; charset=utf-8" },
-        }
-    )
+  if (!token) {
+    return pagina(400, "Link inválido", "Este link está incompleto. Use o que chegou no e-mail do briefing.");
+  }
+  if (!(await removeSubscriber(token))) {
+    return pagina(404, "Inscrição não encontrada", "Este e-mail já saiu da lista ou o link expirou.");
+  }
+  return pagina(200, "Inscrição cancelada", "Você não vai mais receber o briefing diário do BELAGRO.");
 }

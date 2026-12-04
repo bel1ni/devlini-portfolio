@@ -1,17 +1,19 @@
+import { getNews } from "@/lib/agro/news";
 import SidebarNewsTabs from "./sidebar-news-tabs";
-import { getSavedNews } from "@/lib/agro/supabase/get-news";
 
-// Widget de barra lateral com abas "Últimas" (mais recentes) e "Destaques"
-// (maior relevância) — substitui o antigo "Em alta" solto no rodapé.
 export default async function SidebarNews() {
-  const news = await getSavedNews();
-
+  const news = await getNews();
   if (news.length === 0) return null;
 
-  const latest = news.slice(0, 6);
-  const highlights = [...news]
-    .sort((a, b) => b.impact - a.impact)
-    .slice(0, 6);
+  const itens = (lista: typeof news) =>
+    lista.slice(0, 6).map(({ id, title, source, publishedAt }) => ({ id, title, source, publishedAt }));
 
-  return <SidebarNewsTabs latest={latest} highlights={highlights} />;
+  return (
+    <SidebarNewsTabs
+      abas={{
+        Últimas: itens(news),
+        Destaques: itens([...news].sort((a, b) => b.impact - a.impact)),
+      }}
+    />
+  );
 }

@@ -11,7 +11,7 @@ export function Indice({ itens }: { itens: { id: string; nome: string }[] }) {
       let novo = 0;
       itens.forEach(({ id }, i) => {
         const alvo = document.getElementById(id);
-        if (alvo && alvo.getBoundingClientRect().top < 260) novo = i;
+        if (alvo && alvo.getBoundingClientRect().top < 300) novo = i;
       });
       setAtual(novo);
     };

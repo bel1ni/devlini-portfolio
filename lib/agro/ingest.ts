@@ -1,42 +1,39 @@
-import { getAgroNews } from "@/lib/agro/rss"
-import { processNews } from "@/lib/agro/ai/process-news"
-import { translateNews } from "@/lib/agro/ai/translate-news"
-import { saveNews, pruneOldNews } from "@/lib/agro/supabase/save-news"
-import { hasIngestedToday } from "@/lib/agro/supabase/get-last-ingestion"
+import "server-only";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+import { hasIngestedToday } from "./news";
+import { fetchNews, MAX_AGE_DAYS } from "./rss";
 
-// Dedup dentro da mesma instância: se uma coleta já está rodando, quem chegar
-// depois espera essa em vez de disparar outra. Entre instâncias diferentes o
-// upsert por slug é idempotente, então uma coleta dupla é só desperdício, não erro.
-let inFlight: Promise<number> | null = null
+async function ingest() {
+  const news = await fetchNews();
+  if (news.length === 0) return 0;
 
-// Pipeline de coleta: RSS → processa → traduz → salva → limpa antigas.
-// Extraído da rota /api/agro/news para ser reusado pela primeira visita do dia
-// e pelo briefing. Devolve quantas notícias foram processadas.
-export async function runIngestion(): Promise<number> {
-    if (inFlight) return inFlight
+  const { error } = await supabaseAdmin.from("agro_news").upsert(
+    news.map(({ title, description, publishedAt, ...item }) => ({
+      ...item,
+      title_pt: title,
+      description_pt: description,
+      published_at: publishedAt,
+    })),
+  );
+  if (error) throw new Error(`Erro ao salvar notícias: ${error.message}`);
 
-    inFlight = (async () => {
-        const news = await getAgroNews()
-        const processed = processNews(news)
-        const translated = await translateNews(processed)
-        await saveNews(translated)
-        await pruneOldNews()
-        return translated.length
-    })()
+  const limit = new Date(Date.now() - MAX_AGE_DAYS * 86_400_000).toISOString();
+  await supabaseAdmin.from("agro_news").delete().lt("published_at", limit);
 
-    try {
-        return await inFlight
-    } finally {
-        inFlight = null
-    }
+  return news.length;
 }
 
-// Garante que o feed foi atualizado hoje. Só coleta se ainda não coletou (uma
-// contagem barata decide). É o que mantém feed e briefing sempre frescos mesmo
-// que a cron das 6h falhe: o primeiro acesso do dia e o briefing chamam isto.
-export async function ensureFreshNews(): Promise<{ ingested: boolean }> {
-    if (await hasIngestedToday()) return { ingested: false }
+let running: Promise<number> | null = null;
 
-    await runIngestion()
-    return { ingested: true }
+/** Coleta, salva e apaga as antigas. Se já houver uma coleta em andamento, espera por ela. */
+export function runIngestion() {
+  running ??= ingest().finally(() => {
+    running = null;
+  });
+  return running;
+}
+
+/** Rede de segurança: coleta só se a tarefa agendada ainda não coletou hoje. */
+export async function ensureFreshNews() {
+  if (!(await hasIngestedToday())) await runIngestion();
 }

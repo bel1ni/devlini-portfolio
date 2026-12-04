@@ -1,120 +1,71 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { Rss } from "lucide-react";
-import { hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
+import { Copiar } from "@/components/copiar";
 import { SITE_URL } from "@/content/site";
-import RssSubscribe from "@/components/blog/rss-subscribe";
+import { Link } from "@/i18n/navigation";
+import { lerIdioma, metadados } from "@/lib/pagina";
 
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
+type Props = { params: Promise<{ locale: string }> };
 
-export const metadata: Metadata = {
-  title: "Assinar o blog (RSS)",
-  description: "Receba os posts novos do blog automaticamente no seu leitor de RSS.",
-  alternates: {
-    canonical: "/blog/rss",
-    types: { "application/rss+xml": "/feed.xml" },
+const TEXTOS = {
+  pt: {
+    titulo: "Assine o blog",
+    texto: "Cada post novo chega sozinho no seu leitor de RSS.",
+    passos: ["Escolha um leitor", "Copie o endereço", "Cole no leitor, em nova assinatura"],
+    copiar: ["Copiar endereço", "Copiado"],
+    volta: "Todos os posts",
+  },
+  en: {
+    titulo: "Subscribe to the blog",
+    texto: "Every new post shows up in your RSS reader by itself.",
+    passos: ["Pick a reader", "Copy the address", "Paste it in the reader as a new subscription"],
+    copiar: ["Copy address", "Copied"],
+    volta: "All posts",
   },
 };
 
-const readers = [
-  { name: "Feedly", url: "https://feedly.com" },
-  { name: "Inoreader", url: "https://www.inoreader.com" },
-  { name: "NetNewsWire", url: "https://netnewswire.com" },
+const LEITORES = [
+  ["Feedly", "https://feedly.com"],
+  ["Inoreader", "https://www.inoreader.com"],
+  ["NetNewsWire", "https://netnewswire.com"],
 ];
 
-export default async function RssPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) notFound();
-  setRequestLocale(locale);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const idioma = await lerIdioma(params);
+  return metadados(idioma, "/blog/rss", TEXTOS[idioma].titulo, TEXTOS[idioma].texto);
+}
 
-  const feedUrl = `${SITE_URL.replace(/\/$/, "")}/feed.xml`;
+export default async function Assinar({ params }: Props) {
+  const idioma = await lerIdioma(params);
+  const t = TEXTOS[idioma];
+  const feed = `${SITE_URL}/feed.xml`;
 
   return (
-    <div className="mx-auto max-w-2xl py-8">
-      <nav className="text-xs text-zinc-500">
-        <Link href="/" className="hover:text-zinc-600">
-          Início
-        </Link>{" "}
-        /{" "}
-        <Link href="/blog" className="hover:text-zinc-600">
-          Blog
-        </Link>{" "}
-        / <span className="text-zinc-600">RSS</span>
-      </nav>
-
-      <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
-        <Rss size={13} /> Feed RSS
-      </span>
-
-      <h1 className="mt-4 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
-        Assine o blog
-      </h1>
-      <p className="mt-2 text-sm leading-6 text-zinc-600">
-        Receba os posts novos automaticamente, sem depender de rede social. Copie
-        o endereço abaixo e cole no seu leitor de RSS preferido.
-      </p>
-
-      <RssSubscribe url={feedUrl} />
-
-      <div className="mt-10">
-        <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
-          Como funciona
-        </h2>
-        <ol className="mt-3 space-y-2 text-sm leading-6 text-zinc-600">
-          <li>
-            <span className="font-semibold text-zinc-800">1.</span> Escolha um
-            leitor de RSS (veja sugestões abaixo).
-          </li>
-          <li>
-            <span className="font-semibold text-zinc-800">2.</span> Cole o
-            endereço do feed ao adicionar uma nova assinatura.
-          </li>
-          <li>
-            <span className="font-semibold text-zinc-800">3.</span> Pronto — cada
-            post novo aparece no seu leitor automaticamente.
-          </li>
-        </ol>
-      </div>
-
-      <div className="mt-8">
-        <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
-          Leitores populares
-        </h2>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {readers.map((r) => (
-            <a
-              key={r.name}
-              href={r.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-sm font-medium text-zinc-700 transition hover:border-zinc-300 hover:text-emerald-700"
-            >
-              {r.name} ↗
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-10 border-t border-zinc-200 pt-6">
-        <a
-          href="/feed.xml"
-          className="text-sm font-medium text-zinc-500 transition hover:text-emerald-700"
-        >
-          Ver o feed em XML →
-        </a>
-        <p className="mt-1 text-xs text-zinc-400">
-          É o arquivo que os leitores de RSS leem — não precisa abrir manualmente.
-        </p>
-      </div>
+    <div className="pag estreita">
+      <Link className="volta" href="/blog">
+        {t.volta}
+      </Link>
+      <h1>{t.titulo}</h1>
+      <p className="lead">{t.texto}</p>
+      <ol className="linhas">
+        <li>
+          <b>{t.passos[0]}</b>
+          <p className="acoes !mt-3">
+            {LEITORES.map(([nome, url]) => (
+              <a key={url} className="bt vazio" href={url} target="_blank" rel="noopener">
+                {nome}
+              </a>
+            ))}
+          </p>
+        </li>
+        <li>
+          <b>{t.passos[1]}</b>
+          <span className="mb-3 break-all">{feed}</span>
+          <Copiar texto={feed} copiar={t.copiar[0]} copiado={t.copiar[1]} />
+        </li>
+        <li>
+          <b>{t.passos[2]}</b>
+        </li>
+      </ol>
     </div>
   );
 }

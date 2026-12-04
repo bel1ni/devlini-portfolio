@@ -1,0 +1,54 @@
+/* Currículo na tela. O PDF tem desenho próprio, em lib/curriculo-pdf.tsx. */
+.cv .contato {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 0.75rem;
+}
+.cv .contato > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.cv a:not(.bt) {
+  text-decoration: underline;
+  text-decoration-color: var(--ceu);
+  text-underline-offset: 4px;
+}
+.cv a:not(.bt):hover {
+  text-decoration-color: currentColor;
+}
+.cv .resumo {
+  margin-top: 2.5rem;
+  font-size: 1.2rem;
+}
+.cv > section {
+  margin-top: 3rem;
+}
+.cv h2 {
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--gelo);
+  margin-bottom: 1rem;
+}
+.cv li {
+  position: relative;
+  margin-top: 0.8rem;
+  padding-left: 1.75rem;
+}
+.cv li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 16px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--aco);
+}
+.cv i {
+  font-style: normal;
+  color: var(--petroleo);
+}
+.cv section > p + p {
+  margin-top: 0.4rem;
+}

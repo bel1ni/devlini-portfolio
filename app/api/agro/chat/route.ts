@@ -1,129 +1,62 @@
-import { NextResponse } from "next/server"
-import { getNewsById } from "@/lib/agro/supabase/get-news-by-id"
-import { chatCompletion } from "@/lib/agro/ai/openrouter"
+import { NextResponse } from "next/server";
+import { chatCompletion } from "@/lib/agro/ai/openrouter";
+import { getNewsById } from "@/lib/agro/news";
+import { formatarData } from "@/lib/datas";
 
-const MAX_MESSAGES = 10
-const MAX_MESSAGE_LENGTH = 1000
+export const maxDuration = 60;
 
-type ChatMessage = {
-    role: "user" | "assistant"
-    content: string
+type Message = { role: "user" | "assistant"; content: string };
+
+/** Só o fim da conversa, com tamanho limitado: a rota é pública. */
+function lerMensagens(valor: unknown): Message[] | null {
+  if (!Array.isArray(valor)) return null;
+  const mensagens = valor.slice(-10).map((m) => ({
+    role: m?.role,
+    content: typeof m?.content === "string" ? m.content.trim().slice(0, 1000) : "",
+  }));
+  const ok =
+    mensagens.every((m) => (m.role === "user" || m.role === "assistant") && m.content) &&
+    mensagens.at(-1)?.role === "user";
+  return ok ? mensagens : null;
 }
 
-// Aceita só o histórico recente, com papéis e tamanhos controlados,
-// para limitar custo e abuso da rota pública.
-function sanitizeMessages(value: unknown): ChatMessage[] | null {
-    if (!Array.isArray(value) || value.length === 0) return null
-
-    const recent = value.slice(-MAX_MESSAGES)
-    const sanitized: ChatMessage[] = []
-
-    for (const message of recent) {
-        const role = message?.role
-        const content = message?.content
-
-        if (
-            (role !== "user" && role !== "assistant") ||
-            typeof content !== "string"
-        ) {
-            return null
-        }
-
-        const trimmed = content.trim()
-
-        if (!trimmed) return null
-
-        sanitized.push({
-            role,
-            content: trimmed.slice(0, MAX_MESSAGE_LENGTH),
-        })
-    }
-
-    if (sanitized[sanitized.length - 1].role !== "user") return null
-
-    return sanitized
-}
+const erro = (status: number, error: string) => NextResponse.json({ error }, { status });
 
 export async function POST(request: Request) {
-    const apiKey = process.env.OPENROUTER_API_KEY?.trim()
+  const body = await request.json().catch(() => null);
+  const mensagens = lerMensagens(body?.messages);
+  if (typeof body?.newsId !== "string" || !mensagens) return erro(400, "Requisição inválida.");
 
-    if (!apiKey) {
-        return NextResponse.json(
-            { error: "O assistente está indisponível no momento." },
-            { status: 503 }
-        )
-    }
+  const news = await getNewsById(body.newsId).catch(() => null);
+  if (!news) return erro(404, "Notícia não encontrada.");
 
-    let body: { newsId?: unknown; messages?: unknown }
+  const reply = await chatCompletion(
+    [
+      {
+        role: "system",
+        content: `
+Você é o assistente do BELAGRO, portal de notícias do agronegócio brasileiro. Tire dúvidas do leitor sobre a notícia abaixo, em português do Brasil.
 
-    try {
-        body = await request.json()
-    } catch {
-        return NextResponse.json(
-            { error: "Requisição inválida." },
-            { status: 400 }
-        )
-    }
-
-    const newsId = body?.newsId
-    const messages = sanitizeMessages(body?.messages)
-
-    if (typeof newsId !== "string" || !newsId || !messages) {
-        return NextResponse.json(
-            { error: "Requisição inválida." },
-            { status: 400 }
-        )
-    }
-
-    const news = await getNewsById(newsId)
-
-    if (!news) {
-        return NextResponse.json(
-            { error: "Notícia não encontrada." },
-            { status: 404 }
-        )
-    }
-
-    const publishedDate = news.publishedAt
-        ? new Intl.DateTimeFormat("pt-BR", {
-              dateStyle: "long",
-              timeZone: "America/Sao_Paulo",
-          }).format(new Date(news.publishedAt))
-        : "não informada"
-
-    const systemPrompt = `
-Você é o assistente do BELAGRO, um portal de notícias do agronegócio brasileiro em português do Brasil.
-Sua função é tirar dúvidas do leitor — normalmente um produtor rural — sobre a notícia abaixo.
-
-Notícia em discussão:
-- Título: ${news.title}
-- Fonte: ${news.source}
-- Categoria: ${news.category}
-- Data de publicação: ${publishedDate}
-- Resumo: ${news.aiSummary || news.description}
-- Link da matéria original: ${news.url}
+Título: ${news.title}
+Fonte: ${news.source}
+Publicada em: ${formatarData(news.publishedAt)}
+Conteúdo: ${news.description}
+Resumo: ${news.aiSummary ?? "ainda não há"}
 
 Regras:
-- responda sempre em português do Brasil
-- seja claro, direto e didático; respostas curtas (até 3 parágrafos)
-- baseie-se apenas nas informações da notícia acima e em contexto geral do agronegócio amplamente conhecido
-- se a resposta não estiver na notícia, diga isso com transparência e sugira consultar a matéria original
-- não invente números, datas ou declarações
-- se perguntarem algo fora do tema da notícia ou do agronegócio, redirecione educadamente para o assunto da matéria
-- não use markdown nem emojis
-`.trim()
+- respostas curtas e simples, com até 3 parágrafos
+- use a notícia e conhecimentos gerais do agronegócio; não invente números, datas ou falas
+- se a resposta não estiver na notícia, diga isso e sugira ler a matéria original
+- se perguntarem de outro assunto, volte para a notícia com educação
+- sem markdown nem emojis
+`,
+      },
+      ...mensagens,
+    ],
+    { temperature: 0.3, timeoutMs: 40_000 },
+  );
 
-    const reply = await chatCompletion(
-        [{ role: "system", content: systemPrompt }, ...messages],
-        { maxTokens: 700, temperature: 0.3 }
-    )
-
-    if (!reply) {
-        return NextResponse.json(
-            { error: "O assistente está indisponível no momento. Tente de novo em instantes." },
-            { status: 502 }
-        )
-    }
-
-    return NextResponse.json({ reply })
+  return reply
+    ? NextResponse.json({ reply })
+    : erro(502, "O assistente está indisponível no momento. Tente de novo em instantes.");
 }

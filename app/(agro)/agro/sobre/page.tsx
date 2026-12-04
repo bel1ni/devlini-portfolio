@@ -1,55 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { sources } from "@/lib/agro/sources";
 
 export const metadata: Metadata = {
   title: "Sobre",
-  description:
-    "O que é o BELAGRO: portal de notícias do agronegócio brasileiro com curadoria automatizada e resumos por IA.",
-  alternates: {
-    canonical: "/agro/sobre",
-  },
+  description: "O que é o BELAGRO, o portal de notícias do agronegócio feito por Mariane Belini.",
+  alternates: { canonical: "/agro/sobre" },
 };
 
 export default function SobrePage() {
   return (
-    <div className="mx-auto max-w-3xl py-8">
-      <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-        Sobre
-      </h2>
-
-      <h1 className="mt-3 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
-        Sobre o BELAGRO
-      </h1>
-
-      <p className="mt-5 text-base leading-7 text-zinc-600 dark:text-zinc-300">
-        O BELAGRO é a seção de notícias do agronegócio do{" "}
-        <Link href="/" className="font-medium text-emerald-700 hover:text-emerald-600">
-          devlini.com
-        </Link>
-        : pecuária, agricultura, mercado, clima, política agrícola e tecnologia
-        no campo. Nosso objetivo é organizar as notícias de fontes confiáveis —
-        como Canal Rural, Globo Rural, Embrapa e Ministério da Agricultura — em
-        uma experiência rápida, clara e moderna.
+    <div className="prosa">
+      <h1>Sobre o BELAGRO</h1>
+      <p>
+        O BELAGRO junta, em um lugar só, as notícias de {sources.length} fontes do agronegócio
+        brasileiro, como Canal Rural, Globo Rural, Embrapa e Ministério da Agricultura. Ele foi feito
+        para quem produz acompanhar o campo e o mercado em poucos minutos, pelo celular.
       </p>
-
-      <p className="mt-5 text-base leading-7 text-zinc-600 dark:text-zinc-300">
-        O projeto utiliza curadoria automatizada, categorização inteligente e
-        links para as fontes originais, respeitando o conteúdo dos veículos e
-        direcionando os leitores para as matérias completas.
+      <p>
+        O site separa as notícias por assunto e por estado, e uma inteligência artificial escreve os
+        resumos. Cada notícia tem o link da matéria original.
       </p>
-
-      <p className="mt-5 text-base leading-7 text-zinc-600 dark:text-zinc-300">
-        A proposta é ajudar o produtor rural e os profissionais do agronegócio
-        a acompanharem o que importa no campo e no mercado em menos tempo —
-        direto do celular, todos os dias.
-      </p>
-
-      <p className="mt-5 text-base leading-7 text-zinc-600 dark:text-zinc-300">
-        O portal é criado e mantido por Mariane Belini, desenvolvedora
-        full-stack e fundadora do controledegado.app.{" "}
-        <Link href="/" className="font-medium text-emerald-700 hover:text-emerald-600">
-          Conheça o restante do meu trabalho →
-        </Link>
+      <p>
+        O BELAGRO é criado e mantido por Mariane Belini, que também fez o Belgado, aplicativo de
+        gestão de rebanho. <Link href="/">Conheça o resto do meu trabalho</Link>.
       </p>
     </div>
   );

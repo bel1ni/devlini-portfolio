@@ -1,0 +1,448 @@
+/* Identidade do hub (devlini.com). O /agro tem layout próprio e não usa isto. */
+html:has(> .hub) {
+  --barra: 64px; /* altura do cabeçalho, que fica sempre na tela */
+  scroll-padding-top: var(--barra);
+}
+.hub {
+  --tinta: #012340;
+  --petroleo: #1d5273;
+  --aco: #5a98bf;
+  --ceu: #7bbadb;
+  --gelo: #bde3f2;
+  --papel: #f4fafd;
+
+  /* As páginas internas usam as classes zinc e emerald do Tailwind: aqui elas
+     passam a apontar para a paleta da marca. */
+  --color-zinc-50: #f4fafd;
+  --color-zinc-100: #e4f2f9;
+  --color-zinc-200: #c9e4f0;
+  --color-zinc-300: #a3cde2;
+  --color-zinc-400: #6f97ae;
+  --color-zinc-500: #43687e;
+  --color-zinc-600: #2b546c;
+  --color-zinc-700: #17455f;
+  --color-zinc-800: #0b3450;
+  --color-zinc-900: #012340;
+  --color-emerald-50: #e4f2f9;
+  --color-emerald-100: #bde3f2;
+  --color-emerald-500: #5a98bf;
+  --color-emerald-600: #1d5273;
+  --color-emerald-700: #17455f;
+  --color-emerald-800: #0b3450;
+  --color-emerald-900: #012340;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--font-archivo), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.hub :focus-visible {
+  outline: 3px solid var(--aco);
+  outline-offset: 3px;
+}
+.hub > main {
+  flex: 1;
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 3.2vw, 40px) 4rem;
+}
+/* A página inicial ocupa a largura toda. */
+.hub > main:has(> .vv) {
+  max-width: none;
+  padding: 0;
+}
+.faixa {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: clamp(18px, 3.2vw, 40px);
+  padding-right: clamp(18px, 3.2vw, 40px);
+}
+
+.hub > header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--tinta);
+  color: #fff;
+}
+/* Na página inicial, o cabeçalho começa transparente sobre a abertura e
+   ganha cor quando a pessoa rola. */
+@supports (animation-timeline: scroll()) {
+  .hub:has(> main > .vv) > header {
+    animation: cabecalho linear both;
+    animation-timeline: scroll();
+    animation-range: 0 80px;
+  }
+}
+@keyframes cabecalho {
+  from {
+    background: transparent;
+  }
+}
+.hub > header .faixa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--barra);
+}
+.menu {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+.menu a,
+.menu-aberto button {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+}
+.menu-largo {
+  display: none;
+}
+.menu-largo a {
+  border-bottom: 3px solid transparent;
+  border-top: 3px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.menu-largo a:hover {
+  color: var(--ceu);
+}
+.menu-largo a[aria-current] {
+  border-bottom-color: var(--ceu);
+}
+.menu-botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--tinta);
+}
+.menu-aberto {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 13rem;
+  padding: 6px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--tinta);
+  box-shadow: 0 10px 30px rgb(1 35 64 / 0.25);
+}
+.menu-aberto > * {
+  width: 100%;
+  padding: 0 14px;
+  border-radius: 10px;
+}
+.menu-aberto > :hover {
+  background: var(--color-zinc-100);
+}
+.menu-aberto > [aria-current] {
+  background: var(--gelo);
+  font-weight: 700;
+}
+@media (min-width: 800px) {
+  .menu-largo {
+    display: flex;
+    gap: 28px;
+    margin-right: 12px;
+  }
+  .menu-pequeno {
+    display: none;
+  }
+}
+.hub .marca {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+}
+.hub .marca svg {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 35px; /* com 35 ou 42px as faixas do D saem nítidas */
+  fill: #fff;
+}
+.marca .traco {
+  fill: none;
+  stroke: var(--ceu);
+  stroke-width: 24;
+}
+.marca .anima .traco {
+  stroke-dasharray: 1 2;
+  animation: marca-traco 1.6s cubic-bezier(0.6, 0, 0.25, 1) both;
+}
+.marca .anima path:not(.traco) {
+  animation: marca-letra 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes marca-traco {
+  from {
+    stroke-dashoffset: 1.001;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes marca-letra {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marca .anima path {
+    animation: none !important;
+  }
+}
+
+.hub > footer {
+  background: var(--tinta);
+  color: #fff;
+}
+.hub > footer .faixa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.hub > footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+.hub > footer a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.hub > footer a:hover {
+  color: var(--ceu);
+}
+
+/* Textos, botões e linhas: valem na página inicial (.vv) e nas internas (.pag). */
+:is(.vv, .pag) {
+  font-size: 17px;
+  line-height: 1.55;
+}
+:is(.vv, .pag) p,
+:is(.vv, .pag) li,
+:is(.vv, .pag) dd {
+  text-wrap: pretty;
+}
+:is(.vv, .pag) h1,
+:is(.vv, .pag) h2,
+:is(.vv, .pag) h3 {
+  font-weight: 720;
+  font-stretch: 112%;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+:is(.vv, .pag) .bt {
+  font-weight: 650;
+  font-size: 16px;
+  line-height: 1.1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 25px;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--tinta);
+  color: #fff;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+:is(.vv, .pag) .bt:hover {
+  background: var(--petroleo);
+  color: #fff;
+}
+:is(.vv, .pag) .bt:active {
+  transform: scale(0.97);
+}
+:is(.vv, .pag) .bt.vazio {
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+:is(.vv, .pag) .bt.vazio:hover {
+  background: var(--gelo);
+  color: var(--tinta);
+}
+:is(.vv, .pag) .acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+:is(.vv, .pag) .linhas {
+  margin-top: 26px;
+}
+:is(.vv, .pag) .linhas>* {
+  padding: 17px 0;
+  border-top: 3px solid var(--gelo);
+}
+:is(.vv, .pag) .linhas dt,
+:is(.vv, .pag) .linhas b {
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.3;
+}
+:is(.vv, .pag) .linhas dd,
+:is(.vv, .pag) .linhas span {
+  display: block;
+  margin-top: 3px;
+  color: var(--petroleo);
+}
+:is(.vv, .pag) .linhas a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.25s, padding-left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:is(.vv, .pag) .linhas a:hover {
+  border-color: var(--tinta);
+  padding-left: 14px;
+}
+
+/* Páginas internas. */
+.pag {
+  padding-top: clamp(36px, 5vw, 68px);
+}
+.pag.estreita {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+.pag h1 {
+  font-size: clamp(38px, 5.6vw, 68px);
+  line-height: 1;
+}
+.pag h2 {
+  font-size: clamp(25px, 2.8vw, 34px);
+  line-height: 1.1;
+}
+.pag h3 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+.pag .lead {
+  margin-top: 20px;
+  font-size: 20px;
+  line-height: 1.5;
+  max-width: 56ch;
+  color: var(--petroleo);
+}
+.pag .dica {
+  font-size: 16px;
+  color: var(--petroleo);
+}
+.pag .tec {
+  font-size: 16px;
+  font-weight: 650;
+}
+.pag > section {
+  margin-top: clamp(48px, 6vw, 84px);
+}
+/* Título de um lado, conteúdo do outro. */
+.pag .par {
+  display: grid;
+  gap: 18px 56px;
+}
+.pag .par .linhas {
+  margin-top: 0;
+}
+@media (min-width: 860px) {
+  .pag .par {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+}
+.pag .capa {
+  width: 100%;
+  border-radius: 28px;
+}
+.pag .volta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+}
+.pag .volta:hover,
+.pag .escrito a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pag .volta + h1 {
+  margin-top: 10px;
+}
+.pag .sit {
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: 99px;
+  background: var(--gelo);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+/* Texto corrido: posts e projetos. */
+.escrito > * + * {
+  margin-top: 1.1em;
+}
+.escrito h2,
+.escrito h3 {
+  margin-top: 1.8em;
+}
+.escrito ul {
+  list-style: disc;
+}
+.escrito ol {
+  list-style: decimal;
+}
+.escrito li {
+  margin: 0.35em 0 0 1.3em;
+}
+.escrito li::marker {
+  color: var(--aco);
+}
+.escrito img {
+  width: 100%;
+  border-radius: 20px;
+}
+.escrito blockquote {
+  padding-left: 20px;
+  border-left: 7px solid var(--ceu);
+  font-size: 1.1em;
+}
+.escrito code {
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: var(--color-zinc-100);
+  font-size: 0.92em;
+}
+.escrito pre {
+  overflow-x: auto;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--tinta);
+  color: #fff;
+}
+.escrito pre code {
+  padding: 0;
+  background: none;
+}

@@ -1,37 +1,29 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 
-// Alterna claro/escuro escrevendo data-theme no <html> e guardando a escolha.
-// O tema inicial é aplicado por um script inline no layout (antes da pintura),
-// então aqui só lemos o estado atual e invertemos.
+/** Troca claro e escuro. O tema salvo é aplicado pelo script do layout, antes da pintura. */
 export default function ThemeToggle() {
-  const [dark, setDark] = useState(false);
-
-  useEffect(() => {
-    setDark(document.documentElement.getAttribute("data-theme") === "dark");
-  }, []);
-
-  function toggle() {
-    const next = dark ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
+  function trocar() {
+    const raiz = document.documentElement;
+    const tema = raiz.dataset.theme === "dark" ? "light" : "dark";
+    raiz.dataset.theme = tema;
     try {
-      window.localStorage.setItem("belagro:theme", next);
+      localStorage.setItem("belagro:theme", tema);
     } catch {
-      // localStorage indisponível — segue só na sessão
+      // sem armazenamento, vale só nesta visita
     }
-    setDark(!dark);
   }
 
   return (
     <button
       type="button"
-      onClick={toggle}
-      aria-label={dark ? "Ativar modo claro" : "Ativar modo escuro"}
-      className="flex size-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-zinc-100"
+      onClick={trocar}
+      aria-label="Trocar entre tema claro e escuro"
+      className="flex size-11 items-center justify-center rounded-full transition hover:bg-zinc-200 dark:hover:bg-zinc-800"
     >
-      {dark ? <Sun size={16} /> : <Moon size={16} />}
+      <Moon size={18} className="dark:hidden" />
+      <Sun size={18} className="hidden dark:block" />
     </button>
   );
 }

@@ -1,0 +1,530 @@
+/* Painel da Mariane. Cores e fonte vêm do hub.css. */
+.painel,
+.entrada,
+.vazio-painel {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.painel button:disabled {
+  opacity: 0.45;
+}
+.painel [role="status"]:empty {
+  display: none;
+}
+
+/* Botões */
+.painel :is(.miolo button, .miolo header > a, .editor > footer a),
+.entrada button,
+.vazio-painel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  font-weight: 650;
+  box-shadow: inset 0 0 0 2px var(--ceu);
+  transition: background 0.15s;
+}
+.painel :is(.miolo button, .miolo header > a, .editor > footer a):not(:disabled):hover,
+.vazio-painel button:hover {
+  background: var(--gelo);
+}
+.painel .miolo .forte,
+.entrada button {
+  background: var(--tinta);
+  color: #fff;
+  box-shadow: none;
+}
+.painel .miolo .forte:not(:disabled):hover,
+.entrada button:hover {
+  background: var(--petroleo);
+}
+.painel .miolo :is(.botoes button, .formatar > *, .recados > li > button) {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 10px;
+  box-shadow: none;
+  cursor: pointer;
+}
+.painel .miolo :is(.formatar > *):hover {
+  background: var(--gelo);
+}
+
+/* Entrada */
+.entrada {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+}
+.entrada .marca svg {
+  fill: var(--tinta);
+}
+.entrada h1 {
+  font-size: 34px;
+  font-weight: 720;
+  font-stretch: 112%;
+  line-height: 1.1;
+}
+.vazio-painel {
+  padding: 48px 24px;
+}
+
+/* Menu */
+.painel {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+.painel > header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: 16px 12px;
+  background: var(--tinta);
+  color: #fff;
+}
+.painel > header .marca {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+}
+.painel > header .marca svg {
+  height: 26px;
+}
+.lateral {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 14px;
+}
+.lateral > * {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+.lateral > :hover {
+  background: var(--petroleo);
+}
+.lateral > [aria-current] {
+  background: var(--ceu);
+  color: var(--tinta);
+  font-weight: 700;
+}
+.lateral > .fim {
+  margin-top: auto;
+}
+
+/* Listas e telas simples */
+.pagina-painel {
+  max-width: 820px;
+  padding: 36px clamp(18px, 4vw, 48px) 64px;
+}
+.pagina-painel > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.pagina-painel h1 {
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 720;
+  font-stretch: 112%;
+  line-height: 1.05;
+}
+.pagina-painel h2 {
+  margin: 44px 0 12px;
+  font-size: 22px;
+  font-weight: 700;
+}
+.areas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 26px;
+}
+.areas a {
+  display: block;
+  height: 100%;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--gelo);
+  transition: background 0.2s;
+}
+.areas a:hover {
+  background: var(--ceu);
+}
+.areas b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 20px;
+}
+.cartoes {
+  margin-top: 26px;
+}
+.cartoes li {
+  display: flex;
+  align-items: center;
+  border-top: 3px solid var(--gelo);
+}
+.cartoes a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  padding: 14px 0;
+}
+.cartoes img {
+  flex: none;
+  width: 96px;
+  height: 60px;
+  border-radius: 12px;
+  background: var(--gelo);
+  object-fit: cover;
+}
+.cartoes b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.cartoes a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.recados li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 3px solid var(--gelo);
+}
+.recados li > div {
+  flex: 1 1 220px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.recados small {
+  display: block;
+  font-size: 15px;
+  color: var(--petroleo);
+}
+.recados p {
+  margin-top: 6px;
+  white-space: pre-line;
+}
+.recados :is(div a) {
+  text-decoration: underline;
+}
+.recados img {
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+.decidir {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pagina-painel .parte {
+  margin-top: 44px;
+}
+.novo-anuncio {
+  display: grid;
+  gap: 14px;
+  padding: 8px 0 16px;
+}
+.novo-anuncio label {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+}
+.novo-anuncio .forte {
+  justify-self: start;
+}
+
+/* Editor: formulário, prévia e barra de salvar */
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+}
+.editor > :is(header, form, footer) {
+  grid-column: 1;
+  padding: 0 22px;
+}
+.editor > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 18px 12px;
+}
+.editor h1 {
+  font-size: 26px;
+  font-weight: 720;
+  font-stretch: 112%;
+  line-height: 1.1;
+}
+.editor > form {
+  overflow-y: auto;
+  padding-bottom: 40px;
+}
+.editor > iframe {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  width: 100%;
+  height: 100%;
+  border-left: 1px solid var(--color-zinc-200);
+}
+.editor > footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-block: 12px;
+  border-top: 1px solid var(--color-zinc-200);
+}
+.editor > footer p {
+  flex: 1 1 120px;
+}
+.so-celular {
+  display: none !important;
+}
+.troca {
+  display: flex;
+  border-radius: 22px;
+  background: var(--gelo);
+}
+.painel .miolo .troca button {
+  box-shadow: none;
+}
+.painel .miolo .troca button[aria-pressed="true"]:not(:disabled) {
+  background: var(--tinta);
+  color: #fff;
+}
+.copia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  background: var(--gelo);
+}
+.copia p {
+  flex: 1 1 100%;
+}
+
+/* Campos */
+.painel fieldset {
+  min-width: 0; /* sem isto, um texto comprido alarga a coluna */
+}
+.painel :is(textarea, select, input:not([type="checkbox"], [type="file"])) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--color-zinc-300);
+  background: #fff;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.painel textarea {
+  field-sizing: content; /* cresce com o texto */
+  resize: none;
+}
+.painel :is(textarea, select, input):focus {
+  outline: none;
+  border-color: var(--tinta);
+  box-shadow: 0 0 0 2px var(--ceu);
+}
+.campo-painel,
+.marca-campo,
+.parte fieldset fieldset {
+  margin-top: 16px;
+}
+.campo-painel > label,
+.parte legend {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+.ajuda {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--petroleo);
+}
+.marca-campo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.marca-campo input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--tinta);
+}
+.parte {
+  margin-top: 16px;
+  border-top: 3px solid var(--gelo);
+}
+.parte > summary {
+  padding: 14px 0;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.parte > summary:hover {
+  color: var(--petroleo);
+}
+.parte[open] {
+  padding-bottom: 10px;
+}
+.parte > fieldset > :first-child {
+  margin-top: 0;
+}
+.lista-painel > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 8px;
+}
+.lista-painel > li > details {
+  flex: 1;
+  min-width: 0;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--color-zinc-100);
+}
+.lista-painel > li > details[open] {
+  padding-bottom: 16px;
+}
+.lista-painel summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 52px;
+  cursor: pointer;
+}
+.lista-painel summary b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.botoes {
+  display: flex;
+  flex: none;
+}
+.mais {
+  margin-top: 12px;
+}
+.imagem-painel img {
+  width: 100%;
+  margin-bottom: 10px;
+  border-radius: 14px;
+}
+.painel input[type="file"] {
+  max-width: 100%;
+  font-weight: 400;
+}
+.painel input[type="file"]::file-selector-button {
+  min-height: 44px;
+  padding: 0 18px;
+  margin-right: 12px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--gelo);
+  color: var(--tinta);
+  font-weight: 600;
+  cursor: pointer;
+}
+.longo {
+  border-radius: 12px;
+}
+.formatar {
+  display: flex;
+  flex-wrap: wrap;
+}
+.painel .longo textarea {
+  min-height: 12em;
+}
+.painel .miolo .apagar {
+  margin-top: 40px;
+  box-shadow: inset 0 0 0 2px currentColor;
+  color: #a3243b;
+}
+
+@media (max-width: 899px) {
+  .painel {
+    display: block;
+  }
+  .painel > header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding: 0 16px;
+  }
+  .painel > header .marca {
+    padding: 0;
+  }
+  .lateral {
+    display: none;
+  }
+  .painel .menu-pequeno {
+    display: block;
+  }
+  .editor {
+    grid-template-columns: minmax(0, 1fr);
+    height: calc(100dvh - 56px);
+  }
+  .editor > :is(header, form, footer) {
+    padding-inline: 16px;
+  }
+  .editor > iframe {
+    display: none;
+    grid-column: 1;
+    grid-row: 2;
+    border: 0;
+  }
+  .editor.vendo > iframe {
+    display: block;
+  }
+  .editor.vendo > form {
+    display: none;
+  }
+  .so-celular {
+    display: inline-flex !important;
+  }
+}

@@ -4,6 +4,6 @@ import { routing } from "./i18n/routing";
 export default createMiddleware(routing);
 
 export const config = {
-  // "agro" fica fora do next-intl: a seção /agro é pt-BR e tem layout próprio
-  matcher: ["/((?!api|agro|_next|_vercel|.*\\..*).*)"],
+  // O BELAGRO (/agro) e o painel só existem em português e têm layout próprio.
+  matcher: ["/((?!api|agro|painel|_next|_vercel|.*\\..*).*)"],
 };

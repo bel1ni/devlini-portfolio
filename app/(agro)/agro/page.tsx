@@ -4,70 +4,54 @@ import NewsFeed from "@/components/agro/news-feed";
 import CreatorCard from "@/components/agro/creator-card";
 import NewsletterForm from "@/components/agro/newsletter-form";
 import WeatherPanel from "@/components/agro/weather-panel";
-import CotacoesPanel from "@/components/agro/cotacoes-panel";
+import { CotacoesPanel } from "@/components/agro/cotacoes";
 import SidebarNews from "@/components/agro/sidebar-news";
 import AdSlot from "@/components/agro/ad-slot";
-import { getBaseUrl } from "@/lib/agro/site-url";
+import SearchBox from "@/components/agro/search-box";
+import { DadosGoogle } from "@/components/dados-google";
+import { SITE_URL } from "@/content/site";
 import { ensureFreshNews } from "@/lib/agro/ingest";
 
-// Revalida a cada 5 min para que notícias novas apareçam sem depender
-// de um novo deploy (sem isso a página fica estática no build).
 export const revalidate = 300;
-
-// Precisa aguentar a coleta disparada no after() abaixo (mesmo motivo das rotas).
-export const maxDuration = 60;
+export const maxDuration = 60; // por causa da coleta abaixo
 
 export default function AgroHome() {
-  const baseUrl = getBaseUrl();
-
-  // Primeiro acesso do dia dispara a coleta em segundo plano, depois da
-  // resposta — o usuário não espera nada. Se já coletou hoje, é só uma
-  // contagem. Rede de segurança caso a cron das 6h falhe.
-  after(async () => {
-    try {
-      await ensureFreshNews();
-    } catch (error) {
-      console.warn("ensureFreshNews falhou:", error);
-    }
-  });
+  // Rede de segurança: se a coleta agendada falhou, a primeira visita do dia dispara
+  // uma, depois da resposta.
+  after(() => ensureFreshNews().catch((error) => console.warn("Coleta falhou:", error)));
 
   const jsonLd = {
-    "@context": "https://schema.org",
     "@type": "WebSite",
     name: "BELAGRO",
-    url: `${baseUrl}/agro`,
+    url: `${SITE_URL}/agro`,
     description:
       "Notícias do agronegócio brasileiro: pecuária, agricultura, mercado, clima e política agrícola resumidas por inteligência artificial.",
     inLanguage: "pt-BR",
     potentialAction: {
       "@type": "SearchAction",
-      target: `${baseUrl}/agro?q={search_term_string}`,
+      target: `${SITE_URL}/agro?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };
 
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <DadosGoogle dados={jsonLd} />
 
       <AgroHero />
+
+      {/* No computador, a busca fica no cabeçalho. */}
+      <div className="mt-6 md:hidden">
+        <SearchBox />
+      </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0">
           <NewsFeed />
 
-          {/* Área sobre a criadora e os projetos, entre as notícias e o resto */}
           <CreatorCard />
 
-          <AdSlot
-            slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME}
-            className="mt-10"
-          />
+          <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME} />
         </div>
 
         <aside className="flex flex-col gap-6">

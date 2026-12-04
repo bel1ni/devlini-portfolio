@@ -2,14 +2,8 @@ import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
 import { routing } from "./routing";
 
+// Os textos ficam nas próprias páginas e em content/. Aqui só se define o idioma.
 export default getRequestConfig(async ({ requestLocale }) => {
-  const requested = await requestLocale;
-  const locale = hasLocale(routing.locales, requested)
-    ? requested
-    : routing.defaultLocale;
-
-  return {
-    locale,
-    messages: (await import(`../messages/${locale}.json`)).default,
-  };
+  const pedido = await requestLocale;
+  return { locale: hasLocale(routing.locales, pedido) ? pedido : routing.defaultLocale, messages: {} };
 });

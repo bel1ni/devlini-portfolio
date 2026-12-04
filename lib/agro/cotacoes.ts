@@ -1,64 +1,35 @@
-// Cotações do topo e da barra lateral. Câmbio (dólar/euro) vem AO VIVO da
-// AwesomeAPI (gratuita, sem chave). Boi e grãos são valores INDICATIVOS de
-// referência do mercado físico — a fonte ao vivo (CEPEA/B3) é uma decisão em
-// aberto (ver auditoria, item 01); quando escolhida, basta trocar o bloco de
-// indicativos por um fetch, mantendo o mesmo formato de Quote.
-
 export type Quote = {
   label: string;
   value: string;
   unit?: string;
-  changePct: number | null; // null = sem variação (indicativo)
-  indicative?: boolean;
+  changePct: number | null; // null = valor de referência, sem variação
 };
 
-function formatBRL(value: string | number, fraction = 2) {
-  return `R$ ${Number(value).toLocaleString("pt-BR", {
-    minimumFractionDigits: fraction,
-    maximumFractionDigits: fraction,
-  })}`;
-}
+const reais = (valor: number | string) =>
+  Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
+// Valores fixos de referência. A fonte automática (CEPEA ou B3) ainda não foi escolhida.
+const REFERENCIA: Quote[] = [
+  { label: "Boi gordo", value: reais(350), unit: "arroba", changePct: null },
+  { label: "Soja", value: reais(134), unit: "saca de 60 kg", changePct: null },
+  { label: "Milho", value: reais(69.5), unit: "saca de 60 kg", changePct: null },
+  { label: "Café", value: reais(1930), unit: "saca de 60 kg", changePct: null },
+];
+
+/** Dólar e euro ao vivo (AwesomeAPI) e os produtos de referência. */
 export async function getCotacoes(): Promise<Quote[]> {
-  const quotes: Quote[] = [];
-
-  // Câmbio ao vivo — cacheado 15 min. Se a API falhar, segue só com os
-  // indicativos (o painel nunca quebra a página).
   try {
-    const res = await fetch(
-      "https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL",
-      { next: { revalidate: 900 } }
-    );
-
-    if (res.ok) {
-      const data = await res.json();
-
-      if (data.USDBRL) {
-        quotes.push({
-          label: "Dólar",
-          value: formatBRL(data.USDBRL.bid),
-          changePct: Number.parseFloat(data.USDBRL.pctChange),
-        });
-      }
-
-      if (data.EURBRL) {
-        quotes.push({
-          label: "Euro",
-          value: formatBRL(data.EURBRL.bid),
-          changePct: Number.parseFloat(data.EURBRL.pctChange),
-        });
-      }
-    }
+    const resposta = await fetch("https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL", {
+      next: { revalidate: 900 },
+      signal: AbortSignal.timeout(5000),
+    });
+    const { USDBRL, EURBRL } = await resposta.json();
+    return [
+      { label: "Dólar", value: reais(USDBRL.bid), changePct: Number(USDBRL.pctChange) },
+      { label: "Euro", value: reais(EURBRL.bid), changePct: Number(EURBRL.pctChange) },
+      ...REFERENCIA,
+    ];
   } catch {
-    // câmbio indisponível — segue com os indicativos
+    return REFERENCIA; // câmbio fora do ar
   }
-
-  quotes.push(
-    { label: "Boi gordo", value: formatBRL(350), unit: "@", changePct: null, indicative: true },
-    { label: "Soja", value: formatBRL(134), unit: "sc 60kg", changePct: null, indicative: true },
-    { label: "Milho", value: formatBRL(69.5), unit: "sc 60kg", changePct: null, indicative: true },
-    { label: "Café", value: formatBRL(1930), unit: "sc 60kg", changePct: null, indicative: true }
-  );
-
-  return quotes;
 }

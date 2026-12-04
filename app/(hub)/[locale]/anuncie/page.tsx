@@ -1,162 +1,159 @@
-import { setRequestLocale, getTranslations } from "next-intl/server";
-import { hasLocale } from "next-intl";
-import { notFound } from "next/navigation";
-import { routing, type Locale } from "@/i18n/routing";
+import type { Metadata } from "next";
+import { Campo, Formulario } from "@/components/formulario";
 import { adPlans } from "@/content/site";
-import { adsDbEnabled } from "@/lib/ads-db";
-import { TrackLink } from "@/components/track-link";
-import { CheckoutButton } from "@/components/checkout-button";
-import { AdRequestForm } from "@/components/ad-request-form";
-import { Icon } from "@/components/icons";
+import { comprarAnuncio, pedirAnuncio } from "@/lib/acoes";
+import { anunciosLigados } from "@/lib/anuncios";
+import { lerIdioma, metadados } from "@/lib/pagina";
 
-export default async function AdvertisePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) notFound();
-  setRequestLocale(locale);
+type Props = { params: Promise<{ locale: string }> };
 
-  const l = locale as Locale;
-  const t = await getTranslations("advertise");
+const TEXTOS = {
+  pt: {
+    titulo: "Anuncie no site",
+    texto: "Seu produto na página inicial, para quem desenvolve, contrata e cria.",
+    plano: "Escolha o tempo",
+    vantagens: {
+      week: "Bom para testar",
+      month: "Uma troca de arte no período",
+      quarter: "Uma troca de arte por mês",
+    } as Record<string, string>,
+    pagar: "Ir para o pagamento",
+    nome: "Seu nome ou empresa",
+    contato: "E-mail ou WhatsApp",
+    url: "Link do que você quer anunciar",
+    mensagem: "Mensagem",
+    enviar: "Enviar pedido",
+    sucesso: "Pedido enviado. A Mariane entra em contato para combinar o pagamento.",
+    partes: [
+      ["Como funciona", [
+        "Você escolhe o tempo e envia o pedido",
+        "Combinamos o pagamento e você envia a arte",
+        "O anúncio entra no ar em até 24 horas depois da aprovação",
+        "No fim do prazo, ele sai sozinho",
+      ]],
+      ["O que enviar", [
+        "Imagem quadrada, PNG ou JPG, com até 500 KB",
+        "Título com até 40 letras",
+        "Descrição com até 90 letras",
+        "Link de destino",
+      ]],
+      ["O que não aceito", [
+        "Apostas, cassino e jogos de azar",
+        "Conteúdo adulto ou enganoso",
+        "Promessa de dinheiro rápido",
+        "Se eu recusar, você recebe todo o valor de volta",
+      ]],
+    ] as [string, string[]][],
+  },
+  en: {
+    titulo: "Advertise on this site",
+    texto: "Your product on the home page, in front of people who build, hire and create.",
+    plano: "Choose how long",
+    vantagens: {
+      week: "Good for a test",
+      month: "One artwork change during the period",
+      quarter: "One artwork change each month",
+    } as Record<string, string>,
+    pagar: "Go to payment",
+    nome: "Your name or company",
+    contato: "Email or WhatsApp",
+    url: "Link to what you want to advertise",
+    mensagem: "Message",
+    enviar: "Send request",
+    sucesso: "Request sent. Mariane will get in touch to arrange the payment.",
+    partes: [
+      ["How it works", [
+        "You choose how long and send the request",
+        "We arrange the payment and you send the artwork",
+        "The ad goes live within 24 hours of approval",
+        "When the time is up, it comes down by itself",
+      ]],
+      ["What to send", [
+        "Square image, PNG or JPG, up to 500 KB",
+        "Title of up to 40 characters",
+        "Description of up to 90 characters",
+        "Destination link",
+      ]],
+      ["What I don't accept", [
+        "Betting, casinos and gambling",
+        "Adult or misleading content",
+        "Promises of quick money",
+        "If I decline your ad, you get a full refund",
+      ]],
+    ] as [string, string[]][],
+  },
+};
 
-  // Checkout self-serve ativo quando Stripe + banco estão configurados;
-  // sem eles, o CTA cai para o fluxo por e-mail (Fase 1)
-  const checkoutEnabled = !!process.env.STRIPE_SECRET_KEY && adsDbEnabled;
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const idioma = await lerIdioma(params);
+  return metadados(idioma, "/anuncie", TEXTOS[idioma].titulo, TEXTOS[idioma].texto);
+}
 
-  // Sem checkout (Stripe adiado): o CTA leva ao formulário de pedido, com o
-  // plano pré-selecionado.
-  const planAnchor = (planId: string) => `?plano=${planId}#anunciar`;
+export default async function Anuncie({ params }: Props) {
+  const idioma = await lerIdioma(params);
+  const t = TEXTOS[idioma];
+
+  const planos = (
+    <fieldset>
+      <legend className="mb-3 text-[22px] font-bold">{t.plano}</legend>
+      <div className="grid gap-3 sm:grid-cols-3">
+        {adPlans.map((p, i) => (
+          <label
+            key={p.id}
+            className="cursor-pointer rounded-[22px] bg-(--gelo) p-5 transition-colors has-checked:bg-(--tinta) has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-(--aco)"
+          >
+            <input type="radio" name="plano" value={p.id} defaultChecked={i === 1} className="sr-only" />
+            <b className="block">{p.duration[idioma]}</b>
+            <span className="my-1 block text-3xl font-bold">R$ {p.price}</span>
+            <span className="text-base">{t.vantagens[p.id]}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
 
   return (
-    <div className="mx-auto max-w-3xl">
-      {/* Hero da página de anúncios */}
-      <section className="rise-in mt-8 text-center">
-        <h1 className="text-3xl font-bold tracking-tight text-zinc-900">
-          {t("title")}
-        </h1>
-        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-zinc-600">
-          {t("subtitle")}
-        </p>
-        <p className="mx-auto mt-4 max-w-xl rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs leading-relaxed text-amber-800">
-          {t("honesty")}
-        </p>
+    <div className="pag">
+      <h1>{t.titulo}</h1>
+      <p className="lead">{t.texto}</p>
+
+      <section>
+        {process.env.STRIPE_SECRET_KEY && anunciosLigados ? (
+          <form action={comprarAnuncio} className="grid gap-5">
+            {planos}
+            <button className="bt justify-self-start">{t.pagar}</button>
+          </form>
+        ) : (
+          <Formulario acao={pedirAnuncio} idioma={idioma} botao={t.enviar} sucesso={t.sucesso}>
+            {planos}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Campo nome={t.nome}>
+                <input name="nome" required maxLength={120} autoComplete="name" className="campo" />
+              </Campo>
+              <Campo nome={t.contato}>
+                <input name="contato" required maxLength={200} className="campo" />
+              </Campo>
+            </div>
+            <Campo nome={t.url}>
+              <input name="url" type="url" maxLength={500} placeholder="https://" className="campo" />
+            </Campo>
+            <Campo nome={t.mensagem}>
+              <textarea name="mensagem" rows={3} maxLength={2000} className="campo py-2.5" />
+            </Campo>
+          </Formulario>
+        )}
       </section>
 
-      {/* Tabela de preços — GBB + decoy (PRD §4.7) */}
-      <section
-        className="rise-in mt-10 grid gap-4 sm:grid-cols-3"
-        style={{ animationDelay: "80ms" }}
-      >
-        {adPlans.map((plan) => (
-          <div
-            key={plan.id}
-            className={
-              plan.featured
-                ? "relative flex flex-col rounded-2xl border-2 border-emerald-600 bg-white p-5 shadow-sm"
-                : "flex flex-col rounded-2xl border border-zinc-200 bg-white p-5"
-            }
-          >
-            {plan.featured && (
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-emerald-600 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-                {t("mostPopular")}
-              </span>
-            )}
-            <p className="text-sm font-semibold text-zinc-600">
-              {plan.duration[l]}
-            </p>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-zinc-900">
-              R$ {plan.price}
-              <span className="ml-1 text-xs font-normal text-zinc-500">
-                {t("perSlot")}
-              </span>
-            </p>
-            <ul className="mt-4 flex flex-col gap-2 text-xs text-zinc-600">
-              {(t.raw(`features.${plan.id}`) as string[]).map((feature, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <Icon
-                    name="check"
-                    className="mt-0.5 size-3.5 shrink-0 text-emerald-600"
-                  />
-                  {feature}
-                </li>
-              ))}
-            </ul>
-            {checkoutEnabled ? (
-              <CheckoutButton
-                plan={plan.id}
-                label={t("cta")}
-                featured={plan.featured}
-              />
-            ) : (
-              <TrackLink
-                event="ad_plan_click"
-                eventData={{ plan: plan.id }}
-                href={planAnchor(plan.id)}
-                className={
-                  plan.featured
-                    ? "mt-5 rounded-lg bg-emerald-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-emerald-700 active:scale-[0.97]"
-                    : "mt-5 rounded-lg border border-zinc-300 px-4 py-2.5 text-center text-sm font-semibold text-zinc-700 transition hover:border-zinc-400 active:scale-[0.97]"
-                }
-              >
-                {t("cta")}
-              </TrackLink>
-            )}
-            <p className="mt-2 text-center text-[10px] text-zinc-500">
-              {t("ctaNote")}
-            </p>
-          </div>
-        ))}
-      </section>
-
-      {/* Como funciona / Specs / Política */}
-      <section
-        className="rise-in mt-12 grid gap-8 sm:grid-cols-3"
-        style={{ animationDelay: "160ms" }}
-      >
-        {(
-          [
-            ["howTitle", "how"],
-            ["specsTitle", "specs"],
-            ["policyTitle", "policy"],
-          ] as const
-        ).map(([titleKey, listKey]) => (
-          <div key={listKey}>
-            <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
-              {t(titleKey)}
-            </h2>
-            <ul className="mt-3 flex flex-col gap-2 text-xs leading-relaxed text-zinc-600">
-              {(t.raw(listKey) as string[]).map((item, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <span
-                    aria-hidden
-                    className="mt-1.5 size-1 shrink-0 rounded-full bg-emerald-600"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </section>
-
-      {/* Formulário de pedido (quando o checkout automático está desligado) */}
-      {!checkoutEnabled && (
-        <section id="anunciar" className="mt-16 scroll-mt-20">
-          <h2 className="text-xl font-bold tracking-tight text-zinc-900">
-            {l === "pt" ? "Quero anunciar" : "I want to advertise"}
-          </h2>
-          <p className="mt-1 text-sm text-zinc-600">
-            {l === "pt"
-              ? "Preencha e a Mariane entra em contato para combinar o pagamento e publicar o anúncio."
-              : "Fill this out and Mariane will reach out to arrange payment and publish your ad."}
-          </p>
-          <div className="mt-4">
-            <AdRequestForm locale={l} />
-          </div>
+      {t.partes.map(([titulo, itens]) => (
+        <section key={titulo} className="par">
+          <h2>{titulo}</h2>
+          <ul className="linhas">
+            {itens.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </section>
-      )}
+      ))}
     </div>
   );
 }

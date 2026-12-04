@@ -48,7 +48,7 @@ export function Prova({
     return () => olho.disconnect();
   }, []);
 
-  const caso = casos[atual];
+  const caso = casos[atual] ?? casos[0];
   const n = caso.notas.length;
   const total = camadas.length;
   const parou = n < total;
@@ -60,7 +60,7 @@ export function Prova({
       <div className="msgs">
         {casos.map((c, i) => (
           <button
-            key={c.texto}
+            key={i}
             type="button"
             aria-pressed={i === atual}
             onClick={() => {
@@ -87,7 +87,7 @@ export function Prova({
             )}
             <ol className="camadas">
               {camadas.map((nome, i) => (
-                <li key={nome} className={i >= n ? "fora" : parou && i === n - 1 ? "para" : undefined}>
+                <li key={i} className={i >= n ? "fora" : parou && i === n - 1 ? "para" : undefined}>
                   <b>{nome}</b>
                   <span>{caso.notas[i]}</span>
                 </li>

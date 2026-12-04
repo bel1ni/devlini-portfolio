@@ -1,17 +1,15 @@
-import type { inicio } from "@/content/inicio";
-
-type Cenas = (typeof inicio)["pt"]["cenas"];
+import type { Inicio } from "@/content/inicio";
 
 const atraso = (s: number) => ({ animationDelay: `${s}s` });
 
 /** Desenho animado de cada sistema. Os dados são exemplos. */
-export function Cena({ id, t }: { id: string; t: Cenas }) {
+export function Cena({ id, t }: { id: string; t: Inicio["cenas"] }) {
   return (
     <div className="cena" aria-hidden="true">
       {id === "solar" && (
         <>
           {t.conversa.map((fala, i) => (
-            <div key={fala} className={i === 1 ? "balao ia" : "balao"} style={atraso(i * 1.15)}>
+            <div key={i} className={i === 1 ? "balao ia" : "balao"} style={atraso(i * 1.15)}>
               {fala}
             </div>
           ))}
@@ -25,10 +23,10 @@ export function Cena({ id, t }: { id: string; t: Cenas }) {
         <>
           <div className="ficha">
             <b>{t.ficha.titulo}</b>
-            {t.ficha.linhas.map(([nome, valor], i) => (
-              <div key={nome}>
+            {t.ficha.linhas.map(({ nome, texto }, i) => (
+              <div key={i}>
                 <span>{nome}</span>
-                <span style={atraso(0.4 + i)}>{valor}</span>
+                <span style={atraso(0.4 + i)}>{texto}</span>
               </div>
             ))}
           </div>

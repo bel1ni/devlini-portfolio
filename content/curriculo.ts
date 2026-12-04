@@ -1,9 +1,9 @@
 import type { Locale } from "@/i18n/routing";
 
-// Fonte única do currículo: a página /curriculo e os dois PDFs em public/
-// saem daqui. Depois de editar, gere os PDFs com scripts/gerar-curriculo.sh.
+// Textos do currículo: a página /curriculo e os PDFs saem daqui.
+// O que for salvo no painel (/painel/curriculo) vale no lugar destes textos.
 
-type Item = { nome: string; texto: string; tec: string; url?: string };
+type Item = { nome: string; texto: string; tec: string };
 
 export type Curriculo = {
   cargo: string;
@@ -17,11 +17,9 @@ export type Curriculo = {
   };
   emprego: { cargo: string; empresa: string; periodo: string; sobre: string };
   trabalhos: Item[];
-  projetos: Item[];
+  projetos: (Item & { url: string })[];
   competencias: { grupo: string; itens: string }[];
   formacao: string[];
-  pdf: string;
-  baixar: string;
 };
 
 export const contato = {
@@ -32,6 +30,12 @@ export const contato = {
     { texto: "github.com/bel1ni", url: "https://github.com/bel1ni" },
     { texto: "devlini.com", url: "https://devlini.com" },
   ],
+};
+
+/** Endereço do PDF em cada idioma. */
+export const PDF: Record<Locale, string> = {
+  pt: "/curriculo-mariane-belini.pdf",
+  en: "/mariane-belini-resume.pdf",
 };
 
 const PLAY =
@@ -132,8 +136,6 @@ export const curriculo: Record<Locale, Curriculo> = {
       "Ensino médio, conclusão em dezembro de 2026",
       "Estudos em andamento: algoritmos, Python, redes e cibersegurança",
     ],
-    pdf: "/curriculo-mariane-belini.pdf",
-    baixar: "Baixar em PDF",
   },
   en: {
     cargo: "Full Stack Developer | Applied AI and Automation",
@@ -229,7 +231,5 @@ export const curriculo: Record<Locale, Curriculo> = {
       "High school, graduating in December 2026",
       "Currently studying: algorithms, Python, networking and cybersecurity",
     ],
-    pdf: "/mariane-belini-resume.pdf",
-    baixar: "Download PDF",
   },
 };

@@ -1,338 +1,150 @@
-import { sources } from "./sources"
-import { isJunkTitle } from "./junk-title";
 import Parser from "rss-parser";
+import { paraEndereco } from "@/lib/texto";
+import { isJunkTitle, semRodape, type NewsItem } from "./news";
+import { sources, type Source } from "./sources";
 
-// Alguns portais (ex.: Portal DBO) devolvem 403 para o user-agent
-// padrão do rss-parser; um UA de navegador evita o bloqueio.
+// Alguns portais recusam o leitor de RSS; com um navegador na identificação, aceitam.
 const parser = new Parser({
-    headers: {
-        "User-Agent":
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-    },
+  timeout: 20_000,
+  headers: {
+    "User-Agent":
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+  },
 });
 
-// Idade máxima de qualquer notícia ingerida. Feeds do Google News indexam
-// páginas antigas/institucionais, mas RSS nativos (ex.: Giro Paraná) também
-// trazem itens de semanas atrás — este corte vale para TODOS os feeds datados
-// para o banco não acumular notícia velha.
-const MAX_AGE_DAYS = 14;
-
-function cleanText(text?: string) {
-    if (!text) return "Sem descrição disponível.";
-
-    return text
-        .replace(/<[^>]*>/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
-}
-
-// Nome do estado no título → UF. Bordas de palavra com suporte a acentos
-// evitam falsos positivos (ex.: "Acre" dentro de "acredita").
-const UF_BY_STATE_NAME: [RegExp, string][] = [
-    // Nomes compostos primeiro, para "Mato Grosso do Sul" não virar MT
-    [stateRegex("mato grosso do sul"), "MS"],
-    [stateRegex("mato grosso"), "MT"],
-    [stateRegex("rio grande do sul"), "RS"],
-    [stateRegex("rio grande do norte"), "RN"],
-    [stateRegex("minas gerais"), "MG"],
-    [stateRegex("são paulo"), "SP"],
-    [stateRegex("santa catarina"), "SC"],
-    [stateRegex("espírito santo"), "ES"],
-    [stateRegex("rio de janeiro"), "RJ"],
-    [stateRegex("paraná"), "PR"],
-    [stateRegex("goiás"), "GO"],
-    [stateRegex("bahia"), "BA"],
-    [stateRegex("tocantins"), "TO"],
-    [stateRegex("pará"), "PA"],
-    [stateRegex("rondônia"), "RO"],
-    [stateRegex("roraima"), "RR"],
-    [stateRegex("amazonas"), "AM"],
-    [stateRegex("amapá"), "AP"],
-    [stateRegex("acre"), "AC"],
-    [stateRegex("maranhão"), "MA"],
-    [stateRegex("piauí"), "PI"],
-    [stateRegex("ceará"), "CE"],
-    [stateRegex("paraíba"), "PB"],
-    [stateRegex("pernambuco"), "PE"],
-    [stateRegex("alagoas"), "AL"],
-    [stateRegex("sergipe"), "SE"],
-    [stateRegex("distrito federal"), "DF"],
-];
-
-function stateRegex(name: string) {
-    return new RegExp(`(^|[^\\p{L}])${name}([^\\p{L}]|$)`, "iu");
-}
-
-function detectUf(title: string) {
-    for (const [regex, uf] of UF_BY_STATE_NAME) {
-        if (regex.test(title)) return uf;
-    }
-
-    return null;
-}
-
-function detectCategory(
-title: string,
-description: string
-) {
-const content =
-    `${title} ${description}`.toLowerCase()
-
-if (
-    content.includes("vacinação") ||
-    content.includes("defesa agropecuária") ||
-    content.includes("defesa sanitária") ||
-    content.includes("educação sanitária") ||
-    content.includes("vigilância agropecuária") ||
-    content.includes("guia de trânsito") ||
-    content.includes("atualização de rebanho") ||
-    content.includes("declaração de rebanho") ||
-    content.includes("cadastro agropecuário") ||
-    content.includes("adapar") ||
-    content.includes("fiscalização agropecuária")
-) {
-    return "Sanidade"
-}
-
-if (
-    content.includes("boi ") ||
-    content.includes("boi,") ||
-    content.includes("gado") ||
-    content.includes("bovin") ||
-    content.includes("pecuár") ||
-    content.includes("frigorífic") ||
-    content.includes("carne") ||
-    content.includes("arroba") ||
-    content.includes("nelore") ||
-    content.includes("angus") ||
-    content.includes("confinamento") ||
-    content.includes("abate") ||
-    content.includes("rebanho") ||
-    content.includes("bezerr") ||
-    content.includes("vaca") ||
-    content.includes("leite") ||
-    content.includes("laticín") ||
-    content.includes("frango") ||
-    content.includes("suín") ||
-    content.includes("avicultura") ||
-    content.includes("aftosa") ||
-    content.includes("gripe aviária")
-) {
-    return "Pecuária"
-}
-
-if (
-    content.includes("soja") ||
-    content.includes("milho") ||
-    content.includes("trigo") ||
-    content.includes("café") ||
-    content.includes("algodão") ||
-    content.includes("cana") ||
-    content.includes("arroz") ||
-    content.includes("feijão") ||
-    content.includes("safra") ||
-    content.includes("plantio") ||
-    content.includes("colheita") ||
-    content.includes("lavoura") ||
-    content.includes("grão") ||
-    content.includes("fertilizante") ||
-    content.includes("defensivo") ||
-    content.includes("sement") ||
-    content.includes("laranja") ||
-    content.includes("citros") ||
-    content.includes("hortifruti")
-) {
-    return "Agricultura"
-}
-
-if (
-    content.includes("chuva") ||
-    content.includes("seca") ||
-    content.includes("geada") ||
-    content.includes("estiagem") ||
-    content.includes("el niño") ||
-    content.includes("la niña") ||
-    content.includes("previsão do tempo") ||
-    content.includes("clima")
-) {
-    return "Clima"
-}
-
-if (
-    content.includes("ministério") ||
-    content.includes("plano safra") ||
-    content.includes("crédito rural") ||
-    content.includes("governo") ||
-    content.includes("decreto") ||
-    content.includes("senado") ||
-    content.includes("câmara") ||
-    content.includes("congresso") ||
-    content.includes("funrural") ||
-    content.includes("regulament") ||
-    content.includes("fiscalizaç")
-) {
-    return "Política Agro"
-}
-
-if (
-    content.includes("exportaç") ||
-    content.includes("importaç") ||
-    content.includes("preço") ||
-    content.includes("cotaç") ||
-    content.includes("mercado") ||
-    content.includes("dólar") ||
-    content.includes("commodit") ||
-    content.includes("bolsa") ||
-    content.includes("chicago") ||
-    content.includes("tarifa") ||
-    content.includes("balança comercial")
-) {
-    return "Mercado"
-}
-
-if (
-    content.includes("drone") ||
-    content.includes("agtech") ||
-    content.includes("agricultura de precisão") ||
-    content.includes("inteligência artificial") ||
-    content.includes("startup") ||
-    content.includes("aplicativo") ||
-    content.includes("satélite") ||
-    content.includes("biotecnolog") ||
-    content.includes("tecnologia")
-) {
-    return "AgTech"
-}
-
-if (
-    content.includes("sustentab") ||
-    content.includes("carbono") ||
-    content.includes("desmatamento") ||
-    content.includes("ambiental") ||
-    content.includes("orgânic") ||
-    content.includes("bioinsumo") ||
-    content.includes("biogás") ||
-    content.includes("energia solar")
-) {
-    return "Sustentabilidade"
-}
-
-return null
-}
-
-function calculateImpact(title: string, description: string) {
-    const content = `${title} ${description}`.toLowerCase();
-
-    let score = 50;
-
-    const highImpactKeywords = [
-        "soja",
-        "milho",
-        "boi gordo",
-        "carne",
-        "exportaç",
-        "china",
-        "plano safra",
-        "embrapa",
-        "recorde",
-        "bilhõ",
-        "dólar",
-        "tarifa",
-        "frigorífic",
-        "safra",
-        "aftosa",
-        "gripe aviária",
-        "crédito rural",
-        "juros",
-        "seca",
-        "geada",
-        "el niño",
-        "prazo",
-        "vacinação",
-    ];
-
-    highImpactKeywords.forEach((keyword) => {
-        if (content.includes(keyword)) {
-            score += 5;
-        }
-    });
-
-    return Math.min(score, 100);
-}
-
-// Itens coletados por fonte conforme a prioridade dela
+export const MAX_AGE_DAYS = 14;
+const MAX_DESCRIPTION = 600;
 const ITEMS_PER_PRIORITY = { 1: 6, 2: 4, 3: 2 } as const;
 
-export async function getAgroNews() {
-    try {
-        const maxAgeMs = MAX_AGE_DAYS * 24 * 60 * 60 * 1000;
+// Nomes compostos primeiro, para "Mato Grosso do Sul" não virar MT.
+const STATES: [string, string][] = [
+  ["mato grosso do sul", "MS"], ["mato grosso", "MT"], ["rio grande do sul", "RS"],
+  ["rio grande do norte", "RN"], ["minas gerais", "MG"], ["são paulo", "SP"],
+  ["santa catarina", "SC"], ["espírito santo", "ES"], ["rio de janeiro", "RJ"],
+  ["paraná", "PR"], ["goiás", "GO"], ["bahia", "BA"], ["tocantins", "TO"], ["pará", "PA"],
+  ["rondônia", "RO"], ["roraima", "RR"], ["amazonas", "AM"], ["amapá", "AP"], ["acre", "AC"],
+  ["maranhão", "MA"], ["piauí", "PI"], ["ceará", "CE"], ["paraíba", "PB"],
+  ["pernambuco", "PE"], ["alagoas", "AL"], ["sergipe", "SE"], ["distrito federal", "DF"],
+];
+// Com borda de palavra, "acre" não casa com "acredita".
+const STATE_REGEX = STATES.map(
+  ([name, uf]) => [new RegExp(`(^|[^\\p{L}])${name}([^\\p{L}]|$)`, "iu"), uf] as const,
+);
 
-        const feeds = await Promise.allSettled(
-        sources.map(async (source) => {
-        const feed = await parser.parseURL(source.url);
+// A primeira categoria que casar vale.
+const CATEGORIES: [string, string[]][] = [
+  ["Sanidade", [
+    "vacinação", "defesa agropecuária", "defesa sanitária", "educação sanitária",
+    "vigilância agropecuária", "guia de trânsito", "atualização de rebanho",
+    "declaração de rebanho", "cadastro agropecuário", "adapar", "fiscalização agropecuária",
+  ]],
+  ["Pecuária", [
+    "boi ", "boi,", "gado", "bovin", "pecuár", "frigorífic", "carne", "arroba", "nelore", "angus",
+    "confinamento", "abate", "rebanho", "bezerr", "vaca", "leite", "laticín", "frango", "suín",
+    "avicultura", "aftosa", "gripe aviária",
+  ]],
+  ["Agricultura", [
+    "soja", "milho", "trigo", "café", "algodão", "cana", "arroz", "feijão", "safra", "plantio",
+    "colheita", "lavoura", "grão", "fertilizante", "defensivo", "sement", "laranja", "citros",
+    "hortifruti",
+  ]],
+  ["Clima", [
+    "chuva", "seca", "geada", "estiagem", "el niño", "la niña", "previsão do tempo", "clima",
+  ]],
+  ["Política Agro", [
+    "ministério", "plano safra", "crédito rural", "governo", "decreto", "senado", "câmara",
+    "congresso", "funrural", "regulament", "fiscalizaç",
+  ]],
+  ["Mercado", [
+    "exportaç", "importaç", "preço", "cotaç", "mercado", "dólar", "commodit", "bolsa", "chicago",
+    "tarifa", "balança comercial",
+  ]],
+  ["AgTech", [
+    "drone", "agtech", "agricultura de precisão", "inteligência artificial", "startup",
+    "aplicativo", "satélite", "biotecnolog", "tecnologia",
+  ]],
+  ["Sustentabilidade", [
+    "sustentab", "carbono", "desmatamento", "ambiental", "orgânic", "bioinsumo", "biogás",
+    "energia solar",
+  ]],
+];
 
-        // Feeds do Google News repetem a fonte no fim do título ("... - www.gov.br")
-        const isGoogleNews = source.url.includes("news.google.com");
+// Quanto cada assunto soma à importância, que começa em 50 e vai até 100.
+const IMPACT: [number, string[]][] = [
+  [8, [
+    "soja", "milho", "boi gordo", "carne", "exportaç", "china", "plano safra", "embrapa", "dólar",
+    "frigorífic", "safra",
+  ]],
+  [5, [
+    "recorde", "bilhõ", "tarifa", "aftosa", "gripe aviária", "crédito rural", "juros", "seca",
+    "geada", "el niño", "prazo", "vacinação",
+  ]],
+  [3, ["arroba"]],
+];
 
-            return feed.items
-            .filter((item) => {
-                // Sem data: Google News mistura páginas institucionais antigas,
-                // então descarta; RSS nativo sem data é raro e fica (recebe
-                // "agora" como publishedAt abaixo).
-                if (!item.pubDate) return !isGoogleNews;
+const FEATURED = [
+  "plano safra", "aftosa", "gripe aviária", "embargo", "recorde", "bilhões", "urgente", "alerta",
+  "emergência", "quebra de safra", "geada", "el niño", "tarifa",
+];
 
-                // Com data: corta o que está fora da janela de recência,
-                // para qualquer fonte.
-                const age = Date.now() - new Date(item.pubDate).getTime();
-                return Number.isFinite(age) && age >= 0 && age <= maxAgeMs;
-            })
-            .slice(0, ITEMS_PER_PRIORITY[source.priority ?? 1])
-            .map((item) => {
-            let title = cleanText(item.title);
+const clean = (text = "") => text.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
 
-            if (isGoogleNews) {
-                title = title.replace(/\s+-\s+[^-]+$/, "").trim() || title;
-            }
+function toNews(item: Parser.Item & Record<string, string | undefined>, source: Source) {
+  const isGoogleNews = source.url.includes("news.google.com");
+  const age = Date.now() - new Date(item.pubDate ?? Date.now()).getTime();
 
-            const rawDescription =
-            item.contentSnippet || item.summary || item.content || item.contentEncoded || item["content:encoded"] || item.description || "";
+  // O Google News traz páginas institucionais antigas, sem data.
+  if (!item.link || (isGoogleNews && !item.pubDate)) return null;
+  if (!(age >= 0 && age <= MAX_AGE_DAYS * 86_400_000)) return null;
 
-            const description = cleanText(rawDescription);
-            const category = detectCategory(title, description) ?? source.category;
-            const uf = source.uf ?? detectUf(title);
+  const headline = clean(item.title);
+  // O Google News repete a fonte no fim do título ("... - www.gov.br").
+  const fullTitle = (isGoogleNews && headline.replace(/\s+-\s+[^-]+$/, "").trim()) || headline;
+  const title = fullTitle.replace(/\|.*$/, "").trim();
+  const id = paraEndereco(fullTitle);
+  if (!id || isJunkTitle(title, source.name)) return null;
 
-            const slug = title
-                .toLowerCase()
-                .normalize("NFD")
-                .replace(/[̀-ͯ]/g, "")
-                .replace(/[^a-z0-9]+/g, "-")
-                .replace(/(^-|-$)/g, "")
+  const description = semRodape(
+    clean(item.contentSnippet || item.summary || item.content || item["content:encoded"]),
+  );
+  const text = `${title} ${description}`.toLowerCase();
+  const has = (word: string) => text.includes(word);
 
-            return {
-                id: slug,
-                title,
-                description,
-                url: item.link ?? "#",
-                source: source.name,
-                publishedAt: item.pubDate ? new Date(item.pubDate).toISOString() : new Date().toISOString(),
-                category,
-                language: source.language,
-                impact: calculateImpact(title, description),
-                featured: false,
-                logo: source.logo,
-                uf,
-            };
-        });
-        })
-    );
+  return {
+    id,
+    title,
+    description:
+      description.length > MAX_DESCRIPTION
+        ? `${description.slice(0, MAX_DESCRIPTION).trim()}…`
+        : description,
+    url: item.link,
+    source: source.name,
+    category: CATEGORIES.find(([, words]) => words.some(has))?.[0] ?? source.category,
+    impact: Math.min(
+      100,
+      IMPACT.reduce((sum, [weight, words]) => sum + weight * words.filter(has).length, 50),
+    ),
+    featured: FEATURED.some(has),
+    logo: source.logo,
+    publishedAt: new Date(item.pubDate ?? Date.now()).toISOString(),
+    uf: source.uf ?? STATE_REGEX.find(([regex]) => regex.test(title))?.[1] ?? null,
+  } satisfies Omit<NewsItem, "aiSummary">;
+}
 
-    return feeds
-        .filter((result)=> result.status==="fulfilled")
-        .flatMap((result)=>result.value)
-        .filter((news)=> !isJunkTitle(news.title, news.source))
-        .sort((a,b)=> b.impact - a.impact);
-    } catch (error) {
-    console.error("Erro ao buscar notícias:", error);
-    return [];
-    }
+/** Lê todas as fontes. Uma fonte fora do ar não atrapalha as outras. */
+export async function fetchNews() {
+  const feeds = await Promise.allSettled(
+    sources.map(async (source) => {
+      const feed = await parser.parseURL(source.url);
+      return feed.items
+        .map((item) => toNews(item as Parameters<typeof toNews>[0], source))
+        .filter((item) => item !== null)
+        .slice(0, ITEMS_PER_PRIORITY[source.priority]);
+    }),
+  );
+
+  const news = feeds.flatMap((feed) => (feed.status === "fulfilled" ? feed.value : []));
+
+  // Duas fontes com a mesma manchete geram o mesmo id, e o banco recusa o lote inteiro.
+  return [...new Map(news.map((item) => [item.id, item])).values()];
 }
