@@ -8,7 +8,7 @@ export type Briefing = { intro: string; items: { news: NewsItem; summary: string
 const INTRO =
   "Estas são as notícias do agronegócio mais importantes das últimas 24 horas, selecionadas pelo BELAGRO.";
 
-async function askAI(news: NewsItem[]): Promise<{ intro?: string; items?: string[] }> {
+async function askAI(news: NewsItem[], timeoutMs: number): Promise<{ intro?: string; items?: string[] }> {
   const content = await chatCompletion(
     [
       {
@@ -28,7 +28,7 @@ ${JSON.stringify(news.map(({ title, description, source }) => ({ title, descript
 `,
       },
     ],
-    { maxTokens: 2000, temperature: 0.3, timeoutMs: 25_000 },
+    { maxTokens: 4000, temperature: 0.3, timeoutMs },
   );
 
   try {
@@ -39,8 +39,8 @@ ${JSON.stringify(news.map(({ title, description, source }) => ({ title, descript
 }
 
 /** Monta o briefing. Sem resposta da IA, usa a descrição de cada notícia. */
-export async function createBriefing(news: NewsItem[]): Promise<Briefing> {
-  const { intro, items } = await askAI(news);
+export async function createBriefing(news: NewsItem[], timeoutMs = 45_000): Promise<Briefing> {
+  const { intro, items } = await askAI(news, timeoutMs);
   // Com itens a mais ou a menos, um resumo cairia na notícia errada.
   const summaries = items?.length === news.length ? items : [];
   return {

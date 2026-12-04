@@ -23,7 +23,7 @@ const REASONING =
  */
 export async function chatCompletion(
   messages: Message[],
-  { maxTokens = 700, temperature = 0.4, timeoutMs = 25_000 } = {},
+  { maxTokens = 2000, temperature = 0.4, timeoutMs = 25_000 } = {},
 ): Promise<string | null> {
   const apiKey = process.env.OPENROUTER_API_KEY?.trim();
   if (!apiKey) return null;
@@ -43,7 +43,8 @@ export async function chatCompletion(
           messages,
           max_tokens: maxTokens,
           temperature,
-          reasoning: { exclude: true },
+          // O raciocínio conta no limite de texto: pouco, para a resposta caber inteira.
+          reasoning: { effort: "low", exclude: true },
         }),
         // Um modelo travado não gasta o tempo dos outros.
         signal: AbortSignal.timeout(Math.round(left * 0.6)),
@@ -55,8 +56,10 @@ export async function chatCompletion(
       }
 
       const data = await response.json();
-      const content = data?.choices?.[0]?.message?.content?.trim();
-      if (content && !REASONING.test(content)) return content;
+      const choice = data?.choices?.[0];
+      const content = choice?.message?.content?.trim();
+      // "length": o modelo parou no meio da frase.
+      if (content && choice.finish_reason !== "length" && !REASONING.test(content)) return content;
     } catch (error) {
       console.warn(`OpenRouter ${model} falhou:`, error);
     }

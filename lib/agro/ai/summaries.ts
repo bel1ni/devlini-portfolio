@@ -27,7 +27,7 @@ Conteúdo: ${news.description}
 `,
       },
     ],
-    { maxTokens: 900, timeoutMs: 25_000 },
+    { timeoutMs: 25_000 },
   );
   if (!summary) return false;
 

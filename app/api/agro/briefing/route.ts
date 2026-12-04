@@ -16,6 +16,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
   }
 
+  const inicio = Date.now();
   try {
     // Se a coleta da manhã falhou, coleta agora. Se falhar de novo, usa o que já existe.
     await ensureFreshNews().catch((error) => console.error("Coleta antes do briefing:", error));
@@ -31,7 +32,8 @@ export async function GET(request: Request) {
     for (const { email, token } of await getSubscribers()) destinos.set(email.toLowerCase(), token);
     if (destinos.size === 0) return NextResponse.json({ ok: false, reason: "Nenhum inscrito." });
 
-    const briefing = await createBriefing(news);
+    // A função tem 60 s: a IA usa o que sobrou da coleta, e os e-mails ficam com o resto.
+    const briefing = await createBriefing(news, 48_000 - (Date.now() - inicio));
     const data = formatarData(new Date(), { dateStyle: "full" });
 
     const enviados = await enviarEmails(
