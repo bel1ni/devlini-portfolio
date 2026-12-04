@@ -58,7 +58,6 @@ const footerLinks = [
   { href: "/agro/privacidade", label: "Privacidade" },
   { href: "/agro/termos", label: "Termos" },
   { href: "/agro/contato", label: "Contato" },
-  { href: "/anuncie", label: "Anuncie" },
 ];
 
 const linkCls = "flex min-h-11 items-center text-sm font-medium hover:underline";

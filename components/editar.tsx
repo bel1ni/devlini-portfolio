@@ -11,8 +11,8 @@ export function Editar() {
   const caminho = usePathname();
   useEffect(() => setMostrar(ehDona(emailLogado())), []);
 
-  if (!mostrar || !/^\/($|curriculo|sobre|projetos|blog|anuncie)/.test(caminho)) return null;
-  const destino = { "/": "/inicio", "/anuncie": "/anuncios", "/blog/rss": "/blog" }[caminho] ?? caminho;
+  if (!mostrar || !/^\/($|curriculo|sobre|projetos|blog)/.test(caminho)) return null;
+  const destino = { "/": "/inicio", "/blog/rss": "/blog" }[caminho] ?? caminho;
   return (
     <a
       href={`/painel${destino}`}

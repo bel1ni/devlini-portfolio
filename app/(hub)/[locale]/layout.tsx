@@ -76,7 +76,6 @@ export default async function LayoutDoPortfolio({
               <nav>
                 <a href="https://www.linkedin.com/in/marianebelini/">LinkedIn</a>
                 <a href="https://github.com/bel1ni">GitHub</a>
-                <Link href="/anuncie">{en ? "Advertise" : "Anuncie"}</Link>
               </nav>
             </div>
           </footer>

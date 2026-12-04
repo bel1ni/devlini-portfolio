@@ -17,7 +17,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...projetos.map((p) => `/projetos/${p.slug}`),
     "/blog",
     ...posts.map((p) => `/blog/${p.slug}`),
-    "/anuncie",
   ];
   const agro = ["", "/briefing", "/sobre", "/privacidade", "/termos", "/contato"];
 

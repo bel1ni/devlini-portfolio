@@ -14,7 +14,6 @@ export const AREAS = [
   { id: "sobre", nome: "Sobre", texto: "Sua história, no que você é boa e o que está aprendendo" },
   { id: "projetos", nome: "Projetos", texto: "O problema, a solução e o resultado de cada um" },
   { id: "blog", nome: "Blog", texto: "Escrever, guardar rascunhos e publicar" },
-  { id: "anuncios", nome: "Anúncios", texto: "Pedidos, aprovação e o que está no ar" },
 ];
 
 /** Entrada e menu do painel. Só a Mariane passa daqui. */

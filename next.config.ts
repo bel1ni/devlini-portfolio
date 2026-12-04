@@ -9,10 +9,13 @@ const nextConfig: NextConfig = {
     // Ícones das fontes de notícias do BELAGRO.
     remotePatterns: [{ protocol: "https", hostname: "www.google.com", pathname: "/s2/favicons" }],
   },
-  // Endereços antigos do painel.
   redirects: async () => [
+    // Anúncios guardados. Para voltar a vender, apague estas duas linhas e reponha os links.
+    { source: "/anuncie", destination: "/", permanent: false },
+    { source: "/en/anuncie", destination: "/en", permanent: false },
+    // Endereços antigos do painel.
     { source: "/:area(sobre|projetos|blog)/editar", destination: "/painel/:area", permanent: false },
-    { source: "/admin", destination: "/painel/anuncios", permanent: false },
+    { source: "/admin", destination: "/painel", permanent: false },
   ],
 };
 
