@@ -12,7 +12,8 @@ import { getNewsById, getRelatedNews, MIN_CONTENT } from "@/lib/agro/news";
 import { formatarData } from "@/lib/datas";
 import { minutosDeLeitura } from "@/lib/texto";
 
-// A página fica pronta por 5 minutos. O resumo por IA é escrito depois da resposta.
+// A página fica pronta por 5 minutos. O resumo por IA é escrito depois da resposta, por isso
+// os links para cá usam prefetch={false}: senão cada notícia visível na lista gastaria a cota.
 export const revalidate = 300;
 export const maxDuration = 60;
 export const generateStaticParams = () => [];
@@ -131,7 +132,7 @@ export default async function NewsPage(props: Props) {
           <ul className="mt-3 grid gap-3 md:grid-cols-3">
             {relacionadas.map((item) => (
               <li key={item.id}>
-                <Link href={`/agro/news/${item.id}`} className="cartao-link block h-full p-4">
+                <Link href={`/agro/news/${item.id}`} prefetch={false} className="cartao-link block h-full p-4">
                   <b className="block leading-snug">{item.title}</b>
                   <span className="texto-suave mt-2 block text-sm">
                     {item.source}, {formatarData(item.publishedAt, { day: "2-digit", month: "2-digit" })}

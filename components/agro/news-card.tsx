@@ -43,7 +43,7 @@ export default function NewsCard({ news, quando, lida, salva, aoSalvar, grande }
         }`}
       >
         {/* O link cobre o cartão todo. */}
-        <Link href={`/agro/news/${news.id}`} className="after:absolute after:inset-0 after:rounded-xl">
+        <Link href={`/agro/news/${news.id}`} prefetch={false} className="after:absolute after:inset-0 after:rounded-xl">
           {news.title}
         </Link>
       </h3>

@@ -34,7 +34,7 @@ export default function SidebarNewsTabs({ abas }: { abas: Record<string, Item[]>
       <ul className="mt-2 divide-y divide-zinc-100 dark:divide-zinc-800">
         {abas[atual].map((item) => (
           <li key={item.id}>
-            <Link href={`/agro/news/${item.id}`} className="group block py-3">
+            <Link href={`/agro/news/${item.id}`} prefetch={false} className="group block py-3">
               <span className="line-clamp-2 text-sm font-medium leading-snug text-zinc-900 group-hover:underline dark:text-zinc-100">
                 {item.title}
               </span>

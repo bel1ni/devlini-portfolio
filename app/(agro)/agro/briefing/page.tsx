@@ -52,7 +52,7 @@ async function Briefing() {
               {news.category}, {news.source}
             </p>
             <h2 className="mt-1 text-lg font-semibold leading-snug">
-              <Link href={`/agro/news/${news.id}`} className="after:absolute after:inset-0">
+              <Link href={`/agro/news/${news.id}`} prefetch={false} className="after:absolute after:inset-0">
                 {news.title}
               </Link>
             </h2>

@@ -36,7 +36,7 @@ export default function AlertBanner({
         ))}
         {newsAlerts.map(({ item, label }) => (
           <li key={item.id}>
-            <Link href={`/agro/news/${item.id}`} className="group block py-3">
+            <Link href={`/agro/news/${item.id}`} prefetch={false} className="group block py-3">
               <b className="group-hover:underline">{item.title}</b>
               <span className="texto-suave block text-sm leading-6">
                 {label}, {item.source}
