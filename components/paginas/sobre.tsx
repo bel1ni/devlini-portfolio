@@ -111,6 +111,9 @@ export function PaginaSobre({ t, idioma }: { t: Sobre; idioma: Locale }) {
       <section className="par">
         <h2>{r.contato}</h2>
         <p className="acoes !mt-0">
+          <a className="bt" href={`mailto:${profile.personalEmail}`}>
+            {profile.personalEmail}
+          </a>
           {socialLinks.map((s) => (
             <a key={s.url} className="bt vazio" href={s.url} target="_blank" rel="noopener">
               {s.label}

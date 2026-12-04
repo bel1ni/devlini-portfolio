@@ -144,10 +144,12 @@ export function PaginaInicio({
         </svg>
         <div className="faixa">
           <h2>{t.contato.titulo}</h2>
-          <div className="mail">
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            <Copiar texto={profile.email} copiar={t.contato.copiar} copiado={t.contato.copiado} />
-          </div>
+          {[profile.email, profile.personalEmail].map((email) => (
+            <div key={email} className="mail">
+              <a href={`mailto:${email}`}>{email}</a>
+              <Copiar texto={email} copiar={t.contato.copiar} copiado={t.contato.copiado} />
+            </div>
+          ))}
         </div>
       </section>
     </div>

@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { AdSense } from "@/components/adsense";
 import { Editar } from "@/components/editar";
 import { HubNav } from "@/components/hub-nav";
+import { IconeRede } from "@/components/icone-rede";
 import { Marca } from "@/components/marca";
 import { profile, SITE_URL } from "@/content/site";
 import { Link } from "@/i18n/navigation";
@@ -74,8 +75,12 @@ export default async function LayoutDoPortfolio({
                 © {new Date().getFullYear()} {profile.name}
               </p>
               <nav>
-                <a href="https://www.linkedin.com/in/marianebelini/">LinkedIn</a>
-                <a href="https://github.com/bel1ni">GitHub</a>
+                <a href="https://www.linkedin.com/in/marianebelini/">
+                  <IconeRede rede="LinkedIn" /> LinkedIn
+                </a>
+                <a href="https://github.com/bel1ni">
+                  <IconeRede rede="GitHub" /> GitHub
+                </a>
               </nav>
             </div>
           </footer>

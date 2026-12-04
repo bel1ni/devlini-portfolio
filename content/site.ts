@@ -5,7 +5,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://devlini.co
 export const profile = {
   name: "Mariane Belini",
   email: "devlinibr@gmail.com", // aparece no site
-  personalEmail: "mariane.r.belini@gmail.com", // conta que entra no painel
+  personalEmail: "mariane.r.belini@gmail.com", // aparece no contato e é a conta que entra no painel
   avatar: "/avatar.jpg",
 };
 
