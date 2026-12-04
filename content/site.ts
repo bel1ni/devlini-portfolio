@@ -12,9 +12,7 @@ export const profile = {
 export const socialLinks = [
   { label: "LinkedIn", url: "https://www.linkedin.com/in/marianebelini/" },
   { label: "GitHub", url: "https://github.com/bel1ni" },
-  { label: "Instagram DEVLINI", url: "https://www.instagram.com/devlini_/" },
-  { label: "Instagram pessoal", url: "https://www.instagram.com/belini_mariane/" },
-  { label: "X", url: "https://x.com/marianedevlini" },
+  { label: "Instagram", url: "https://www.instagram.com/belini_mariane/" },
 ];
 
 type Plano = { id: string; price: number; days: number; duration: Record<Locale, string> };
