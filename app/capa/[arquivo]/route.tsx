@@ -5,8 +5,8 @@ import { D } from "@/lib/logo";
 // Imagem que aparece quando alguém compartilha um link do site.
 const HUB = { fundo: "#012340", claro: "#7bbadb", titulo: profile.name, endereco: "devlini.com" };
 const CAPAS: Record<string, typeof HUB & { texto: string }> = {
-  "pt.png": { ...HUB, texto: "Desenvolvedora full stack" },
-  "en.png": { ...HUB, texto: "Full stack developer" },
+  "pt.png": { ...HUB, texto: "Desenvolvedora full stack e IA aplicada" },
+  "en.png": { ...HUB, texto: "Full stack developer and applied AI" },
   "agro.png": {
     fundo: "#064e3b",
     claro: "#6ee7b7",

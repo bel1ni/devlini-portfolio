@@ -11,7 +11,7 @@ import { signInWithGoogle, signOut } from "@/lib/supabase/sessao";
 export const AREAS = [
   { id: "inicio", nome: "Página inicial", texto: "A apresentação, os sistemas e a sua experiência" },
   { id: "curriculo", nome: "Currículo", texto: "A página e os dois PDFs, em português e inglês" },
-  { id: "sobre", nome: "Sobre", texto: "Sua história, no que você é boa e o que está aprendendo" },
+  { id: "sobre", nome: "Sobre", texto: "Sua história, o que você faz e o que está aprendendo" },
   { id: "projetos", nome: "Projetos", texto: "O problema, a solução e o resultado de cada um" },
   { id: "blog", nome: "Blog", texto: "Escrever, guardar rascunhos e publicar" },
 ];

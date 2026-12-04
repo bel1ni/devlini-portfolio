@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       "",
       "DEVLINI",
       idioma === "en"
-        ? "Portfolio of Mariane Ramalho Belini (DEVLINI), full stack developer. AI that answers customers on WhatsApp, business systems and résumé."
-        : "Portfólio de Mariane Ramalho Belini (DEVLINI), desenvolvedora full stack. IA que atende no WhatsApp, sistemas para empresas e currículo.",
+        ? "Portfolio of Mariane Ramalho Belini (DEVLINI), full stack developer. AI agents that serve customers on WhatsApp, systems that companies use and products of her own."
+        : "Portfólio de Mariane Ramalho Belini (DEVLINI), desenvolvedora full stack. IAs que atendem clientes no WhatsApp, sistemas que empresas usam e produtos próprios.",
     ),
     metadataBase: new URL(SITE_URL),
     verification: { google: "m_S9oCMiMZT-_TXnUXU8eXshcaAH9l5KW1u2cEJ-DQw" },

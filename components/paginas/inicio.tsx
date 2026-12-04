@@ -46,6 +46,18 @@ export function PaginaInicio({
         </div>
       </Heroi>
 
+      <section className="faixa sec">
+        <h2>{t.diferenciais.titulo}</h2>
+        <dl className="linhas forcas">
+          {t.diferenciais.itens.map(({ nome, texto }, i) => (
+            <div key={i}>
+              <dt>{nome}</dt>
+              <dd>{texto}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       <section className="faixa sec" id="sistemas">
         <h2>{t.sistemas.titulo}</h2>
         <div className="obra">

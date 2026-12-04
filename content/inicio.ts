@@ -25,6 +25,7 @@ export type Inicio = {
   verExperiencia: string;
   verSistemas: string;
   prova: { titulo: string; camadas: string[]; casos: Caso[] };
+  diferenciais: { titulo: string; itens: Linha[] };
   sistemas: { titulo: string; itens: Sistema[] };
   cenas: {
     conversa: string[];
@@ -43,12 +44,12 @@ export type Inicio = {
 
 export const inicio: Record<Locale, Inicio> = {
   pt: {
-    titulo: "Faço IA que atende cliente de verdade",
-    sou: "Sou Mariane Belini, desenvolvedora full stack. A IA que construí atende no WhatsApp de uma imobiliária e de uma empresa de energia solar.",
+    titulo: "Construo IA e sistemas que empresas usam",
+    sou: "Sou Mariane Belini, desenvolvedora full stack. Trabalho do banco de dados à tela e construí as IAs que hoje atendem, no WhatsApp, os clientes de uma imobiliária e de uma empresa de energia solar.",
     verExperiencia: "Ver minha experiência",
     verSistemas: "Sistemas",
     prova: {
-      titulo: "Mande uma mensagem e veja as travas da IA",
+      titulo: "Escolha uma mensagem e teste as proteções que criei para a IA",
       camadas: ["Entrada", "Conhecimento", "Ação", "Saída", "Regras da loja"],
       casos: [
         {
@@ -88,18 +89,39 @@ export const inicio: Record<Locale, Inicio> = {
         },
       ],
     },
+    diferenciais: {
+      titulo: "Como eu trabalho",
+      itens: [
+        {
+          nome: "IA em uso real",
+          texto: "Duas IAs que construí atendem clientes hoje. Uma delas passou por 104 conversas de teste, julgadas por outro modelo.",
+        },
+        {
+          nome: "Código testado",
+          texto: "Quatro dos sistemas em que trabalho somam mais de 4.700 testes automáticos.",
+        },
+        {
+          nome: "Segurança toda semana",
+          texto: "Faço a auditoria semanal de 10 sistemas. Em 2026, entreguei 123 pull requests de segurança.",
+        },
+        {
+          nome: "Produto do início ao fim",
+          texto: "Levei o Belgado da ideia ao Google Play: banco de dados, servidor, telas, assinatura e publicação.",
+        },
+      ],
+    },
     sistemas: {
       titulo: "O que eu construí em cada sistema",
       itens: [
         {
           id: "solar",
           nome: "Energia solar",
-          texto: "CRM que comecei do zero: banco, servidor, WhatsApp e a IA que conversa com o cliente.",
+          texto: "CRM que comecei do zero. Criei o banco de dados, o servidor, a integração com o WhatsApp e a IA que atende o cliente.",
           fiz: [
             "A IA qualifica o contato e manda o resumo à equipe",
             "A resposta sai em cerca de 18 segundos",
-            "Regras de acesso dentro do próprio banco",
-            "Exportação e exclusão de dados pela LGPD",
+            "Regras de acesso dentro do próprio banco de dados",
+            "Exportação e exclusão de dados, como pede a LGPD",
           ],
           tec: "Next.js, PostgreSQL, Drizzle, pg-boss, Docker",
           link: { texto: "", url: "" },
@@ -107,7 +129,7 @@ export const inicio: Record<Locale, Inicio> = {
         {
           id: "imobiliaria",
           nome: "Imobiliária",
-          texto: "A IA que faz o primeiro atendimento no WhatsApp e entrega o cliente pronto ao corretor.",
+          texto: "IA que faz o primeiro atendimento no WhatsApp e entrega ao corretor um resumo do que o cliente procura.",
           fiz: [
             "Pergunta renda, FGTS e família sem virar formulário",
             "Um revisor confere cada resposta antes do envio",
@@ -120,9 +142,9 @@ export const inicio: Record<Locale, Inicio> = {
         {
           id: "lanchonetes",
           nome: "Lanchonetes",
-          texto: "As travas da IA de pedidos, o caixa e os números que o dono da rede lê.",
+          texto: "As proteções da IA de pedidos, o fechamento de caixa e os relatórios que o dono da rede acompanha.",
           fiz: [
-            "Cinco camadas de travas na IA, as mesmas da simulação acima",
+            "Cinco camadas de proteção na IA, as mesmas da simulação acima",
             "Fechamento de caixa às cegas, calculado pelo banco",
             "Relatórios por marca e curva ABC",
             "Aviso de entrega e nota do cliente pelo WhatsApp",
@@ -133,9 +155,9 @@ export const inicio: Record<Locale, Inicio> = {
         {
           id: "veiculos",
           nome: "Revenda de veículos",
-          texto: "O CRM da loja, do primeiro contato ao lucro de cada carro vendido.",
+          texto: "CRM que acompanha a venda inteira, do primeiro contato ao lucro de cada carro.",
           fiz: [
-            "Distribuição por expediente, rodízio e fila",
+            "Distribuição de contatos por expediente, rodízio e fila",
             "Conversas de WhatsApp e agenda de test-drive",
             "Tarefa automática para negócio parado",
             "Financeiro com custo e lucro de cada carro",
@@ -146,12 +168,12 @@ export const inicio: Record<Locale, Inicio> = {
         {
           id: "agencia",
           nome: "Painel da agência",
-          texto: "A parte que vigia os sistemas dos clientes e mede quanto a IA gasta.",
+          texto: "A parte que monitora os sistemas dos clientes e mede quanto cada IA gasta.",
           fiz: [
             "Sistema que falha vira alerta no WhatsApp",
             "Custo de IA medido por projeto",
             "Servidor MCP que deixa o Claude criar e concluir tarefas",
-            "Mapa de todos os sistemas da casa",
+            "Mapa de todos os sistemas da agência",
           ],
           tec: "Next.js, React, PostgreSQL",
           link: { texto: "", url: "" },
@@ -159,7 +181,7 @@ export const inicio: Record<Locale, Inicio> = {
         {
           id: "belgado",
           nome: "Belgado",
-          texto: "Meu app de controle de gado, da ideia à loja. Está no Google Play desde agosto de 2026, com mais de 100 downloads.",
+          texto: "App de controle de gado que criei da ideia à loja. Está no Google Play desde agosto de 2026, com mais de 100 downloads.",
           fiz: [
             "Vacinas com alerta no celular",
             "Pastos marcados no mapa",
@@ -200,18 +222,18 @@ export const inicio: Record<Locale, Inicio> = {
       brincos: "Em branco, os animais com vacina hoje",
     },
     melhorei: {
-      titulo: "Sistemas prontos que eu melhorei",
+      titulo: "Sistemas em uso que eu evoluí",
       itens: [
-        { nome: "Clínica", texto: "Documentos com papel timbrado, antes e depois dos pacientes e avisos no WhatsApp" },
-        { nome: "Loja de moda", texto: "Estoque por cor e tamanho e confirmação de pagamento que não se perde" },
-        { nome: "Lojas de eletrônicos", texto: "Mídias dos clientes em área privada e custo da IA medido" },
-        { nome: "CRM para várias empresas", texto: "Dados de cada empresa isolados dentro do banco" },
+        { nome: "Clínica", texto: "Documentos com papel timbrado, fotos de antes e depois dos pacientes e avisos no WhatsApp" },
+        { nome: "Loja de moda", texto: "Estoque por cor e tamanho e confirmação de pagamento sem perdas" },
+        { nome: "Lojas de eletrônicos", texto: "Arquivos dos clientes em área privada e custo da IA medido" },
+        { nome: "CRM para várias empresas", texto: "Dados de cada empresa isolados dentro do banco de dados" },
       ],
     },
     produtos: {
-      titulo: "Outros produtos meus",
+      titulo: "Outros produtos que criei",
       itens: [
-        { nome: "BELAGRO", texto: "Notícias do agro reunidas e resumidas por IA", url: "/agro" },
+        { nome: "BELAGRO", texto: "Portal que reúne notícias do agro de 39 fontes e as resume com IA", url: "/agro" },
         {
           nome: "ESCUTA 14",
           texto: "Ouvidoria anônima para escola, com protocolo e mural público",
@@ -226,7 +248,7 @@ export const inicio: Record<Locale, Inicio> = {
     },
     experiencia: {
       titulo: "Tudo isso no último ano do ensino médio",
-      texto: "Em 2026, foram 674 pull requests em 17 repositórios e auditoria de segurança toda semana.",
+      texto: "Em 2026, entreguei 698 pull requests em 17 repositórios enquanto terminava a escola.",
       ano: [
         { quando: "Abril", texto: "Começo na Chateau Labs como desenvolvedora full stack" },
         { quando: "Agosto", texto: "Meu app, o Belgado, é publicado no Google Play" },
@@ -240,12 +262,12 @@ export const inicio: Record<Locale, Inicio> = {
     contato: { titulo: "Vamos conversar", copiar: "Copiar e-mail", copiado: "Copiado" },
   },
   en: {
-    titulo: "I build AI that serves real customers",
-    sou: "I'm Mariane Belini, a full stack developer. The AI I built answers on WhatsApp for a real estate agency and a solar energy company.",
+    titulo: "I build AI and systems that companies use",
+    sou: "I'm Mariane Belini, a full stack developer. I work from the database to the screen, and I built the AI agents that now serve customers of a real estate agency and a solar energy company on WhatsApp.",
     verExperiencia: "See my experience",
     verSistemas: "Systems",
     prova: {
-      titulo: "Send a message and watch the AI's safety locks",
+      titulo: "Pick a message and test the protections I built for the AI",
       camadas: ["Input", "Knowledge", "Action", "Output", "Store rules"],
       casos: [
         {
@@ -285,13 +307,34 @@ export const inicio: Record<Locale, Inicio> = {
         },
       ],
     },
+    diferenciais: {
+      titulo: "How I work",
+      itens: [
+        {
+          nome: "AI in real use",
+          texto: "Two AI agents I built serve customers today. One of them went through 104 test conversations, judged by another model.",
+        },
+        {
+          nome: "Tested code",
+          texto: "Four of the systems I work on add up to more than 4,700 automated tests.",
+        },
+        {
+          nome: "Security every week",
+          texto: "I run the weekly audit of 10 systems. In 2026, I delivered 123 security pull requests.",
+        },
+        {
+          nome: "Products from start to finish",
+          texto: "I took Belgado from idea to Google Play: database, server, screens, subscriptions and release.",
+        },
+      ],
+    },
     sistemas: {
       titulo: "What I built in each system",
       itens: [
         {
           id: "solar",
           nome: "Solar energy",
-          texto: "A CRM I started from scratch: database, server, WhatsApp and the AI that talks to customers.",
+          texto: "A CRM I started from scratch. I built the database, the server, the WhatsApp integration and the AI that serves customers.",
           fiz: [
             "The AI qualifies each lead and sends the team a summary",
             "Replies go out in about 18 seconds",
@@ -304,7 +347,7 @@ export const inicio: Record<Locale, Inicio> = {
         {
           id: "imobiliaria",
           nome: "Real estate",
-          texto: "The AI that handles first contact on WhatsApp and hands the realtor a ready customer.",
+          texto: "AI that handles first contact on WhatsApp and gives the realtor a summary of what the customer is looking for.",
           fiz: [
             "Asks about income, savings and family without feeling like a form",
             "A reviewer checks every reply before it is sent",
@@ -317,9 +360,9 @@ export const inicio: Record<Locale, Inicio> = {
         {
           id: "lanchonetes",
           nome: "Snack bars",
-          texto: "The ordering AI's safety locks, the cash register and the numbers the chain's owner reads.",
+          texto: "The ordering AI's protections, the cash count at closing and the reports the chain's owner follows.",
           fiz: [
-            "Five layers of locks on the AI, the same ones as in the simulation above",
+            "Five layers of protection on the AI, the same ones as in the simulation above",
             "Blind cash count at closing, calculated by the database",
             "Reports for each brand and ABC analysis",
             "Delivery notice and customer rating on WhatsApp",
@@ -330,7 +373,7 @@ export const inicio: Record<Locale, Inicio> = {
         {
           id: "veiculos",
           nome: "Car dealership",
-          texto: "The store's CRM, from first contact to the profit on each car sold.",
+          texto: "A CRM that follows the whole sale, from first contact to the profit on each car.",
           fiz: [
             "Leads shared out by working hours, rotation and queue",
             "WhatsApp conversations and test-drive calendar",
@@ -343,7 +386,7 @@ export const inicio: Record<Locale, Inicio> = {
         {
           id: "agencia",
           nome: "Agency dashboard",
-          texto: "The part that watches over client systems and measures what the AI spends.",
+          texto: "The part that monitors client systems and measures what each AI spends.",
           fiz: [
             "A failing system triggers a WhatsApp alert",
             "AI cost measured for each project",
@@ -356,7 +399,7 @@ export const inicio: Record<Locale, Inicio> = {
         {
           id: "belgado",
           nome: "Belgado",
-          texto: "My cattle management app, from idea to store. On Google Play since August 2026, with more than 100 downloads.",
+          texto: "A cattle management app I built from idea to store. On Google Play since August 2026, with more than 100 downloads.",
           fiz: [
             "Vaccine alerts on the phone",
             "Pastures marked on the map",
@@ -406,9 +449,9 @@ export const inicio: Record<Locale, Inicio> = {
       ],
     },
     produtos: {
-      titulo: "Other products of mine",
+      titulo: "Other products I created",
       itens: [
-        { nome: "BELAGRO", texto: "Brazilian agribusiness news gathered and summarized by AI", url: "/agro" },
+        { nome: "BELAGRO", texto: "A portal that gathers Brazilian agribusiness news from 39 sources and summarizes it with AI", url: "/agro" },
         {
           nome: "ESCUTA 14",
           texto: "Anonymous ombudsman for a school, with tracking codes and a public board",
@@ -423,7 +466,7 @@ export const inicio: Record<Locale, Inicio> = {
     },
     experiencia: {
       titulo: "All of this in my last year of high school",
-      texto: "In 2026, that meant 674 pull requests in 17 repositories and a security audit every week.",
+      texto: "In 2026, I delivered 698 pull requests in 17 repositories while finishing school.",
       ano: [
         { quando: "April", texto: "I join Chateau Labs as a full stack developer" },
         { quando: "August", texto: "My app, Belgado, is published on Google Play" },

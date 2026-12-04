@@ -46,7 +46,7 @@ export const curriculo: Record<Locale, Curriculo> = {
     cargo: "Desenvolvedora Full Stack | IA aplicada e automação",
     local: "Brasil, trabalho remoto",
     resumo:
-      "Desenvolvedora full stack com foco em IA aplicada e automação. Construí as IAs de WhatsApp que hoje atendem clientes de uma imobiliária e de uma empresa de energia solar. Trabalho do banco à publicação com TypeScript, React, Next.js, Node.js e PostgreSQL.",
+      "Desenvolvedora full stack com foco em IA aplicada e automação. Construí as IAs de WhatsApp que hoje atendem clientes de uma imobiliária e de uma empresa de energia solar. Trabalho do banco de dados à publicação com TypeScript, React, Next.js, Node.js e PostgreSQL. Em 2026, entreguei 698 pull requests.",
     titulos: {
       experiencia: "Experiência profissional",
       projetos: "Projetos próprios",
@@ -57,32 +57,26 @@ export const curriculo: Record<Locale, Curriculo> = {
       cargo: "Desenvolvedora Full Stack",
       empresa: "Chateau Labs",
       periodo: "abril de 2026 – atual",
-      sobre: "Agência de automação e IA. Principais sistemas de clientes em que trabalhei:",
+      sobre: "Agência de automação e IA. Principais entregas:",
     },
     trabalhos: [
       {
         nome: "Energia solar",
         texto:
-          "Montei o banco, o servidor, a integração com o WhatsApp e a IA do CRM. A IA entrou no ar 24 dias depois do primeiro código e responde em cerca de 18 segundos.",
+          "Criei o banco de dados, o servidor, a integração com o WhatsApp e a IA do CRM. A IA entrou no ar 24 dias depois do primeiro código e responde em cerca de 18 segundos.",
         tec: "Next.js, PostgreSQL, Drizzle, pg-boss, Docker",
       },
       {
         nome: "Imobiliária",
         texto:
-          "Criei a IA que faz o primeiro atendimento no WhatsApp e entrega ao corretor um resumo do cliente. Um revisor automático confere cada resposta antes do envio.",
+          "Criei a IA que faz o primeiro atendimento no WhatsApp e entrega ao corretor um resumo do cliente. Um revisor automático confere cada resposta, e 104 conversas de teste foram julgadas por outro modelo.",
         tec: "JavaScript, Node.js, OpenAI API, Docker",
       },
       {
-        nome: "Revenda de veículos",
+        nome: "Segurança e qualidade",
         texto:
-          "Desenvolvi o CRM da loja: funil, conversas de WhatsApp, agenda de test-drive, distribuição de contatos e financeiro com o lucro de cada carro.",
-        tec: "Next.js, PostgreSQL, Drizzle, MinIO",
-      },
-      {
-        nome: "Rede de lanchonetes",
-        texto:
-          "Criei as cinco camadas de proteção da IA de pedidos, o fechamento de caixa às cegas e os relatórios por marca.",
-        tec: "JavaScript, Node.js, PostgreSQL, Docker",
+          "Faço a auditoria de segurança semanal de 10 sistemas e entreguei 123 pull requests de segurança em 2026. Quatro dos sistemas em que trabalho somam mais de 4.700 testes automáticos.",
+        tec: "Vitest, Playwright, GitHub Actions",
       },
       {
         nome: "Painel interno da agência",
@@ -91,15 +85,21 @@ export const curriculo: Record<Locale, Curriculo> = {
         tec: "Next.js, React, PostgreSQL",
       },
       {
-        nome: "Segurança e qualidade",
+        nome: "Rede de lanchonetes",
         texto:
-          "Faço a auditoria de segurança semanal dos sistemas, com regras de acesso no próprio banco (RLS) e testes automáticos.",
-        tec: "Vitest, Playwright, GitHub Actions",
+          "Criei as cinco camadas de proteção da IA de pedidos, o fechamento de caixa às cegas e os relatórios por marca.",
+        tec: "JavaScript, Node.js, PostgreSQL, Docker",
+      },
+      {
+        nome: "Revenda de veículos",
+        texto:
+          "Desenvolvi o CRM da loja: funil, conversas de WhatsApp, agenda de test-drive, distribuição de contatos e financeiro com o lucro de cada carro.",
+        tec: "Next.js, PostgreSQL, Drizzle, MinIO",
       },
       {
         nome: "Outros sistemas",
         texto:
-          "Melhorei sistemas já em uso de uma clínica, uma loja de moda e uma rede de lojas de eletrônicos: documentos, estoque, pagamentos e proteção dos arquivos dos clientes.",
+          "Evoluí sistemas já em uso de uma clínica, uma loja de moda e uma rede de lojas de eletrônicos: documentos, estoque, pagamentos e proteção dos arquivos dos clientes.",
         tec: "React, Next.js, TypeScript",
       },
     ],
@@ -107,13 +107,13 @@ export const curriculo: Record<Locale, Curriculo> = {
       {
         nome: "Belgado",
         texto:
-          "App de controle de gado, feito por mim da ideia à loja. No Google Play desde agosto de 2026, com mais de 100 downloads e assinatura dentro do app.",
+          "App de controle de gado que criei da ideia à loja. No Google Play desde agosto de 2026, com mais de 100 downloads e assinatura dentro do app.",
         tec: "React, TypeScript, PostgreSQL, Capacitor",
         url: PLAY,
       },
       {
         nome: "BELAGRO",
-        texto: "Portal que reúne notícias do agronegócio e as resume com IA.",
+        texto: "Portal que reúne notícias do agronegócio de 39 fontes e as resume com IA.",
         tec: "Next.js, TypeScript, PostgreSQL",
         url: "https://devlini.com/agro",
       },
@@ -128,9 +128,9 @@ export const curriculo: Record<Locale, Curriculo> = {
     competencias: [
       { grupo: "Linguagens", itens: "TypeScript, JavaScript, SQL, HTML, CSS" },
       { grupo: "Front-end", itens: "React, Next.js, Tailwind CSS, Capacitor" },
-      { grupo: "Back-end e dados", itens: "Node.js, PostgreSQL, Drizzle, APIs REST, filas" },
-      { grupo: "IA e automação", itens: "agentes de WhatsApp, OpenAI API, MCP, avaliação de respostas, Claude Code" },
-      { grupo: "Qualidade e publicação", itens: "Vitest, Playwright, GitHub Actions, Docker, Coolify, Vercel" },
+      { grupo: "Back-end e dados", itens: "Node.js, PostgreSQL, Drizzle, APIs REST, filas, regras de acesso (RLS)" },
+      { grupo: "IA e automação", itens: "agentes de IA no WhatsApp, LLMs, OpenAI API, MCP, avaliação de respostas, Claude Code" },
+      { grupo: "Qualidade e publicação", itens: "Git, CI/CD com GitHub Actions, Vitest, Playwright, Docker, Coolify, Vercel" },
     ],
     formacao: [
       "Ensino médio, conclusão em dezembro de 2026",
@@ -141,7 +141,7 @@ export const curriculo: Record<Locale, Curriculo> = {
     cargo: "Full Stack Developer | Applied AI and Automation",
     local: "Brazil, remote",
     resumo:
-      "Full stack developer focused on applied AI and automation. I built the WhatsApp AI agents that now serve customers of a real estate agency and a solar energy company. I work from database to deployment with TypeScript, React, Next.js, Node.js and PostgreSQL.",
+      "Full stack developer focused on applied AI and automation. I built the WhatsApp AI agents that now serve customers of a real estate agency and a solar energy company. I work from database to deployment with TypeScript, React, Next.js, Node.js and PostgreSQL. In 2026, I delivered 698 pull requests in 17 repositories.",
     titulos: {
       experiencia: "Work experience",
       projetos: "Personal projects",
@@ -152,7 +152,7 @@ export const curriculo: Record<Locale, Curriculo> = {
       cargo: "Full Stack Developer",
       empresa: "Chateau Labs",
       periodo: "April 2026 – present",
-      sobre: "Automation and AI agency. Main client systems I have worked on:",
+      sobre: "Automation and AI agency. Main deliveries:",
     },
     trabalhos: [
       {
@@ -164,20 +164,14 @@ export const curriculo: Record<Locale, Curriculo> = {
       {
         nome: "Real estate",
         texto:
-          "Created the AI agent that handles first contact on WhatsApp and hands the realtor a summary of each customer. An automatic reviewer checks every reply before it is sent.",
+          "Created the AI agent that handles first contact on WhatsApp and hands the realtor a summary of each customer. An automatic reviewer checks every reply, and 104 test conversations were judged by another model.",
         tec: "JavaScript, Node.js, OpenAI API, Docker",
       },
       {
-        nome: "Car dealership",
+        nome: "Security and quality",
         texto:
-          "Developed the store's CRM: sales pipeline, WhatsApp conversations, test-drive calendar, lead distribution and finances with the profit on each car.",
-        tec: "Next.js, PostgreSQL, Drizzle, MinIO",
-      },
-      {
-        nome: "Snack bar chain",
-        texto:
-          "Created the five protection layers of the ordering AI, the blind cash count at closing and the reports for each brand.",
-        tec: "JavaScript, Node.js, PostgreSQL, Docker",
+          "I run the weekly security audit of 10 systems and delivered 123 security pull requests in 2026. Four of the systems I work on add up to more than 4,700 automated tests.",
+        tec: "Vitest, Playwright, GitHub Actions",
       },
       {
         nome: "Agency's internal dashboard",
@@ -186,10 +180,16 @@ export const curriculo: Record<Locale, Curriculo> = {
         tec: "Next.js, React, PostgreSQL",
       },
       {
-        nome: "Security and quality",
+        nome: "Snack bar chain",
         texto:
-          "I run the weekly security audit of the systems, with access rules inside the database (RLS) and automated tests.",
-        tec: "Vitest, Playwright, GitHub Actions",
+          "Created the five protection layers of the ordering AI, the blind cash count at closing and the reports for each brand.",
+        tec: "JavaScript, Node.js, PostgreSQL, Docker",
+      },
+      {
+        nome: "Car dealership",
+        texto:
+          "Developed the store's CRM: sales pipeline, WhatsApp conversations, test-drive calendar, lead distribution and finances with the profit on each car.",
+        tec: "Next.js, PostgreSQL, Drizzle, MinIO",
       },
       {
         nome: "Other systems",
@@ -208,7 +208,7 @@ export const curriculo: Record<Locale, Curriculo> = {
       },
       {
         nome: "BELAGRO",
-        texto: "Portal that gathers Brazilian agribusiness news and summarizes it with AI.",
+        texto: "Portal that gathers Brazilian agribusiness news from 39 sources and summarizes it with AI.",
         tec: "Next.js, TypeScript, PostgreSQL",
         url: "https://devlini.com/agro",
       },
@@ -223,9 +223,9 @@ export const curriculo: Record<Locale, Curriculo> = {
     competencias: [
       { grupo: "Languages", itens: "TypeScript, JavaScript, SQL, HTML, CSS" },
       { grupo: "Front end", itens: "React, Next.js, Tailwind CSS, Capacitor" },
-      { grupo: "Back end and data", itens: "Node.js, PostgreSQL, Drizzle, REST APIs, job queues" },
-      { grupo: "AI and automation", itens: "WhatsApp agents, OpenAI API, MCP, reply evaluation, Claude Code" },
-      { grupo: "Quality and deployment", itens: "Vitest, Playwright, GitHub Actions, Docker, Coolify, Vercel" },
+      { grupo: "Back end and data", itens: "Node.js, PostgreSQL, Drizzle, REST APIs, job queues, access rules (RLS)" },
+      { grupo: "AI and automation", itens: "AI agents on WhatsApp, LLMs, OpenAI API, MCP, reply evaluation, Claude Code" },
+      { grupo: "Quality and deployment", itens: "Git, CI/CD with GitHub Actions, Vitest, Playwright, Docker, Coolify, Vercel" },
     ],
     formacao: [
       "High school, graduating in December 2026",

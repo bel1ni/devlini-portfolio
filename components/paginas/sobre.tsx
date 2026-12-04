@@ -6,7 +6,7 @@ import type { Locale } from "@/i18n/routing";
 const TITULOS = {
   pt: {
     historia: "Minha história",
-    habilidades: "No que sou boa",
+    habilidades: "O que eu faço",
     construi: "O que já construí",
     aprendendo: "O que estou aprendendo agora",
     contato: "Vamos conversar?",
@@ -14,7 +14,7 @@ const TITULOS = {
   },
   en: {
     historia: "My story",
-    habilidades: "What I'm good at",
+    habilidades: "What I do",
     construi: "What I've built",
     aprendendo: "What I'm learning now",
     contato: "Let's talk?",

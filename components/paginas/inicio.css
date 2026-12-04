@@ -252,6 +252,14 @@
 .vv .sec {
   padding-top: clamp(68px, 7.6vw, 116px);
 }
+.vv .forcas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 0 32px;
+}
+.vv .forcas dt {
+  font-size: 23px;
+}
 .vv .obra {
   display: grid;
   grid-template-columns: 190px minmax(0, 1fr);

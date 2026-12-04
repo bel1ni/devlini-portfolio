@@ -10,12 +10,12 @@ export const revalidate = 3600;
 const TEXTOS = {
   pt: {
     titulo: "Projetos",
-    texto: "Cada projeto por dentro: o problema, a solução, o que eu fiz e o resultado.",
+    texto: "Produtos que criei, por dentro: o problema, a solução, o que eu fiz e o resultado.",
     nada: "Em breve.",
   },
   en: {
     titulo: "Projects",
-    texto: "Each project from the inside: the problem, the solution, what I did and the result.",
+    texto: "Products I created, from the inside: the problem, the solution, what I did and the result.",
     nada: "Coming soon.",
   },
 };

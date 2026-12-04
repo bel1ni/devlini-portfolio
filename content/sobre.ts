@@ -14,9 +14,9 @@ export type Sobre = {
 
 export const sobre: Record<Locale, Sobre> = {
   pt: {
-    frase: "Desenvolvedora full-stack na Chateau Labs!",
+    frase: "Desenvolvedora full stack na Chateau Labs",
     apresentacao:
-      "Eu construo ideias e torno realidade. Criei o Belgado, um app de gestão de rebanho que foi do primeiro esquema de banco até a Google Play e o BELAGRO, um portal de notícias do agronegócio com curadoria e resumos por inteligência artificial. Aprendo entregando: cada projeto meu está no ar, sendo usado.",
+      "Construo sistemas do banco de dados à tela e IAs que atendem clientes no WhatsApp. Também criei produtos próprios que estão no ar, como o Belgado, meu app de gestão de rebanho no Google Play.",
     vaga: {
       mostrar: false,
       titulo: "Dev Chateau Labs",
@@ -24,29 +24,34 @@ export const sobre: Record<Locale, Sobre> = {
       nota: "Remoto · disponível para começar",
     },
     historia: [
-      "Comecei programando pela vontade de resolver problemas reais. O Belgado nasceu dessa raiz: transformar o caderno de anotações em um app simples de gestão de rebanho. Eu cuidei de tudo — modelagem de dados, back-end, interface, o app mobile e a publicação na loja.",
-      "Gosto de dominar a stack inteira porque isso me deixa autônoma: consigo pegar uma ideia vaga e levá-la até um produto funcionando, decidindo arquitetura, design e trade-offs no caminho. Tenho um gosto especial por aplicar inteligência artificial de um jeito útil. No BELAGRO, uso IA para resumir e filtrar notícias do agro que podem fazer a diferença para o produtor.",
-      "Estou sempre construindo e aprendendo algo novo — este site é parte disso.",
+      "Comecei a programar pela vontade de resolver problemas reais. O Belgado nasceu dessa raiz: transformar o caderno de anotações do produtor em um app simples de gestão de rebanho. Cuidei de tudo: modelagem de dados, servidor, interface, app para celular e publicação na loja.",
+      "Na Chateau Labs, uma agência de automação e IA, trabalho em sistemas que empresas usam no dia a dia. Construí as IAs que hoje atendem os clientes de uma imobiliária e de uma empresa de energia solar e faço a auditoria de segurança semanal de 10 sistemas.",
+      "Gosto de conhecer todas as etapas porque isso me dá autonomia: consigo pegar uma ideia ainda vaga e levá-la até um produto funcionando, decidindo a estrutura e o design no caminho. Programo com a ajuda de IA e confiro o resultado com testes automáticos.",
+      "Estou sempre construindo e aprendendo algo novo. Este site é parte disso.",
     ],
     habilidades: [
+      { nome: "IA aplicada", itens: ["Agentes de IA", "LLMs", "OpenAI API", "MCP"], texto: "IAs que atendem clientes com limites claros, respostas conferidas e custo medido." },
+      { nome: "Back-end e dados", itens: ["Node.js", "PostgreSQL", "Drizzle", "APIs REST"], texto: "Modelagem de dados, integrações, filas e regras de acesso dentro do próprio banco." },
       { nome: "Front-end", itens: ["React", "Next.js", "TypeScript", "Tailwind CSS"], texto: "Interfaces rápidas, acessíveis e caprichadas nos detalhes." },
-      { nome: "Mobile", itens: ["Capacitor", "PWA"], texto: "Do protótipo à publicação na Google Play." },
-      { nome: "Back-end & dados", itens: ["Node.js", "Python", "PostgreSQL"], texto: "APIs, modelagem de dados e autenticação de ponta a ponta." },
-      { nome: "IA aplicada", itens: ["Integração de LLMs", "Automação de conteúdo"], texto: "Uso de modelos de linguagem para resolver problemas reais, com custo sob controle." },
+      { nome: "Qualidade e segurança", itens: ["Vitest", "Playwright", "GitHub Actions"], texto: "Testes automáticos, auditoria toda semana e correção do que ela encontra." },
+      { nome: "Mobile", itens: ["Capacitor", "PWA"], texto: "Do protótipo à publicação no Google Play." },
       { nome: "Games", itens: ["Luau", "Roblox Studio"], texto: "Crio experiências do Roblox por hobby e diversão." },
     ],
     construi: [
-      { nome: "Belgado", etiqueta: "Fundadora & dev única", texto: "SaaS de gestão de rebanho para produtores rurais, construído do zero e publicado na Google Play. Animais, pesagens e manejo no celular.", url: "https://controledegado.app" },
-      { nome: "BELAGRO", etiqueta: "Produto próprio", texto: "Portal de notícias do agronegócio que agrega dezenas de fontes e usa IA para resumir e priorizar o que importa para o produtor.", url: "/agro" },
+      { nome: "Belgado", etiqueta: "Fundadora e única desenvolvedora", texto: "App de gestão de rebanho para produtores rurais, criado do zero e publicado no Google Play. Animais, vacinas, pesagens e pastos no celular.", url: "https://controledegado.app" },
+      { nome: "BELAGRO", etiqueta: "Produto próprio", texto: "Portal que reúne notícias do agronegócio de 39 fontes e usa IA para resumir e destacar o que importa para o produtor.", url: "/agro" },
+      { nome: "ESCUTA 14", etiqueta: "Trabalho de turma, com o site feito por mim", texto: "Ouvidoria anônima do meu colégio, com protocolo, painel da direção e mural público.", url: "https://escuta14.vercel.app" },
+      { nome: "Northwest Paraná", etiqueta: "Produto próprio", texto: "Guia de turismo com 70 cidades e 242 lugares.", url: "https://northwest-parana.vercel.app" },
     ],
     aprendendo: [
-      { nome: "studio.dev — desenvolvimento de jogos no Roblox Studio", texto: "Curso de criação de jogos com Roblox Studio (linguagem Luau). Explorando lógica de jogo, física e experiência do jogador." },
+      { nome: "Fundamentos de computação", texto: "Algoritmos, Python, redes e cibersegurança." },
+      { nome: "Jogos no Roblox Studio", texto: "Curso da studio.dev com a linguagem Luau: lógica de jogo, física e experiência do jogador." },
     ],
   },
   en: {
-    frase: "Full-stack developer",
+    frase: "Full stack developer at Chateau Labs",
     apresentacao:
-      "I turn ideas into reality. I built Belgado, a livestock-management app that went from the first database schema to the Google Play Store, and BELAGRO, an agribusiness news portal with AI-powered curation and summaries. I learn by shipping: every project of mine is live and in use.",
+      "I build systems from the database to the screen and AI agents that serve customers on WhatsApp. I also created products of my own that are live, like Belgado, my livestock management app on Google Play.",
     vaga: {
       mostrar: false,
       titulo: "Open to new opportunities",
@@ -54,23 +59,28 @@ export const sobre: Record<Locale, Sobre> = {
       nota: "Remote · available to start",
     },
     historia: [
-      "I started programming out of a desire to solve real problems. Belgado was born from that: turning the paper notebook into a simple livestock-management app. I handled everything — data modeling, back-end, interface, the mobile app and publishing to the store.",
-      "I like owning the whole stack because it makes me autonomous: I can take a vague idea and carry it to a working product, deciding architecture, design and trade-offs along the way. I have a special taste for applying AI in useful ways. On BELAGRO, I use AI to summarize and filter agribusiness news that can make a difference for the producer.",
-      "I'm always building and learning something new — this site is part of that.",
+      "I started programming out of a desire to solve real problems. Belgado was born from that: turning the farmer's paper notebook into a simple livestock management app. I handled everything: data modeling, server, interface, mobile app and publishing to the store.",
+      "At Chateau Labs, an automation and AI agency, I work on systems that companies use in their daily routine. I built the AI agents that now serve customers of a real estate agency and a solar energy company, and I run the weekly security audit of 10 systems.",
+      "I like knowing every stage because it makes me autonomous: I can take a vague idea and carry it to a working product, deciding architecture and design along the way. I code with the help of AI and check the result with automated tests.",
+      "I'm always building and learning something new. This site is part of that.",
     ],
     habilidades: [
-      { nome: "Front-end", itens: ["React", "Next.js", "TypeScript", "Tailwind CSS"], texto: "Fast, accessible interfaces with attention to detail." },
+      { nome: "Applied AI", itens: ["AI agents", "LLMs", "OpenAI API", "MCP"], texto: "AI that serves customers with clear limits, checked replies and measured cost." },
+      { nome: "Back end and data", itens: ["Node.js", "PostgreSQL", "Drizzle", "REST APIs"], texto: "Data modeling, integrations, job queues and access rules inside the database itself." },
+      { nome: "Front end", itens: ["React", "Next.js", "TypeScript", "Tailwind CSS"], texto: "Fast, accessible interfaces with attention to detail." },
+      { nome: "Quality and security", itens: ["Vitest", "Playwright", "GitHub Actions"], texto: "Automated tests, an audit every week and fixes for what it finds." },
       { nome: "Mobile", itens: ["Capacitor", "PWA"], texto: "From prototype to publishing on Google Play." },
-      { nome: "Back-end & data", itens: ["Node.js", "Python", "PostgreSQL"], texto: "APIs, data modeling and end-to-end authentication." },
-      { nome: "Applied AI", itens: ["Integração de LLMs", "Automação de conteúdo"], texto: "Using language models to solve real problems, with cost under control." },
       { nome: "Games", itens: ["Luau", "Roblox Studio"], texto: "I create Roblox experiences as a hobby, for fun." },
     ],
     construi: [
-      { nome: "Belgado", etiqueta: "Founder & solo dev", texto: "Livestock-management SaaS for farmers, built from scratch and published on Google Play. Animals, weighing and handling on your phone.", url: "https://controledegado.app" },
-      { nome: "BELAGRO", etiqueta: "Own product", texto: "An agribusiness news portal that aggregates dozens of sources and uses AI to summarize and prioritize what matters to the producer.", url: "/agro" },
+      { nome: "Belgado", etiqueta: "Founder and only developer", texto: "Livestock management app for farmers, created from scratch and published on Google Play. Animals, vaccines, weighing and pastures on the phone.", url: "https://controledegado.app" },
+      { nome: "BELAGRO", etiqueta: "Own product", texto: "A portal that gathers Brazilian agribusiness news from 39 sources and uses AI to summarize and highlight what matters to farmers.", url: "/agro" },
+      { nome: "ESCUTA 14", etiqueta: "Class project, with the site built by me", texto: "Anonymous ombudsman site for my school, with tracking codes, a dashboard for the principal and a public board.", url: "https://escuta14.vercel.app" },
+      { nome: "Northwest Paraná", etiqueta: "Own product", texto: "Tourism guide with 70 cities and 242 places.", url: "https://northwest-parana.vercel.app" },
     ],
     aprendendo: [
-      { nome: "studio.dev — game development in Roblox Studio", texto: "A course on building games with Roblox Studio (Luau). Exploring game logic, physics and player experience." },
+      { nome: "Computing fundamentals", texto: "Algorithms, Python, networking and cybersecurity." },
+      { nome: "Games in Roblox Studio", texto: "A studio.dev course using the Luau language: game logic, physics and player experience." },
     ],
   },
 };
