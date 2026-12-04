@@ -105,6 +105,11 @@
   overflow: visible;
   pointer-events: none;
 }
+@container (min-width: 440px) {
+  .vv .trilho .sem-medida {
+    display: none;
+  }
+}
 .vv .trilho path {
   fill: none;
   stroke-width: 12;

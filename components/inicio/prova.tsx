@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Caso } from "@/content/inicio";
 
 const TRACO = 6; // metade da espessura da linha
+const CELULAR = 320; // largura usada até a página medir a de verdade
 
 /** Caminho do vai e vem, passando pelas `n` primeiras camadas. */
 function caminho(n: number, total: number, largura: number) {
@@ -52,7 +53,7 @@ export function Prova({
   const n = caso.notas.length;
   const total = camadas.length;
   const parou = n < total;
-  const rota = caminho(n, total, largura);
+  const rota = caminho(n, total, largura || CELULAR);
 
   return (
     <section className="prova">
@@ -76,15 +77,21 @@ export function Prova({
         {/* A chave recria o trecho e recomeça a animação a cada mensagem. */}
         <div key={vez} className={`anima n${n}`}>
           <div className="trilho">
-            {largura > 0 && (
-              <svg aria-hidden="true">
-                <path className="leito" d={caminho(total, total, largura).d} />
-                <path className="anda" pathLength={1} d={rota.d} />
-                {parou && (
-                  <rect className="barra" x={rota.x - 6} y={rota.y - 16} width={12} height={32} rx={6} />
-                )}
-              </svg>
-            )}
+            <svg
+              aria-hidden="true"
+              // Sem medida, o desenho estica até a largura do celular: aparece antes do código carregar.
+              {...(!largura && {
+                className: "sem-medida",
+                viewBox: `0 0 ${CELULAR} ${total * 96}`,
+                preserveAspectRatio: "none",
+              })}
+            >
+              <path className="leito" d={caminho(total, total, largura || CELULAR).d} />
+              <path className="anda" pathLength={1} d={rota.d} />
+              {parou && (
+                <rect className="barra" x={rota.x - 6} y={rota.y - 16} width={12} height={32} rx={6} />
+              )}
+            </svg>
             <ol className="camadas">
               {camadas.map((nome, i) => (
                 <li key={i} className={i >= n ? "fora" : parou && i === n - 1 ? "para" : undefined}>
